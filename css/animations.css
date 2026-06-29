@@ -1,0 +1,122 @@
+/* ── INTRO OVERLAY ── */
+#raven-intro {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#raven-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#intro-logo {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+#intro-logo.show { opacity: 1; transform: translateY(0); }
+
+#intro-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 12vw, 120px);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 16px;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(201,169,110,0.4);
+}
+
+#intro-sub {
+  font-size: clamp(13px, 2vw, 18px);
+  letter-spacing: 10px;
+  color: var(--white-dim);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+#intro-skip {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(201,169,110,0.4);
+  text-transform: uppercase;
+  z-index: 3;
+  animation: pulse-skip 2s ease infinite 1.5s;
+}
+
+@keyframes pulse-skip {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+/* intro exit */
+#raven-intro.exit {
+  animation: introExit 0.9s cubic-bezier(0.77,0,0.18,1) forwards;
+}
+@keyframes introExit {
+  0% { opacity: 1; transform: scale(1); }
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.08); pointer-events: none; }
+}
+
+/* ── MAIN SITE REVEAL ── */
+#main-site { transition: opacity 0.6s ease 0.3s; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-child {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.visible .reveal-child:nth-child(1) { transition-delay: 0.05s; }
+.visible .reveal-child:nth-child(2) { transition-delay: 0.12s; }
+.visible .reveal-child:nth-child(3) { transition-delay: 0.19s; }
+.visible .reveal-child:nth-child(4) { transition-delay: 0.26s; }
+.visible .reveal-child:nth-child(5) { transition-delay: 0.33s; }
+.visible .reveal-child:nth-child(6) { transition-delay: 0.40s; }
+.visible .reveal-child:nth-child(7) { transition-delay: 0.47s; }
+.visible .reveal-child { opacity: 1; transform: translateY(0); }
+
+/* ── HERO ENTRANCE ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.8s ease both 0.1s; }
+.hero-title   { animation: fadeUp 0.8s ease both 0.2s; }
+.hero-sub     { animation: fadeUp 0.8s ease both 0.35s; }
+.ornament-line.hero-ornament { animation: fadeUp 0.8s ease both 0.45s; }
+.hero-btns    { animation: fadeUp 0.8s ease both 0.55s; }
+.hero-stats   { animation: fadeUp 0.8s ease both 0.7s; }
+
+/* ── NAV SCROLL EFFECT ── */
+#navbar { transition: box-shadow 0.3s ease, background 0.3s ease; }
+#navbar.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.6); }
+
+/* ── GOLD GLOW PULSE on VIP card ── */
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(201,169,110,0.15); }
+}
+.price-card.featured { animation: goldPulse 3.5s ease infinite 2s; }

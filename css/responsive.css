@@ -1,0 +1,23 @@
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-stats { gap: 20px; }
+  .stat-num { font-size: 28px; }
+  .stat-divider { display: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .bmi-row { grid-template-columns: 1fr; }
+  .bmi-wrap { padding: 32px 20px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .extras-grid { grid-template-columns: 1fr; }
+  section { padding: 72px 0; }
+  #intro-brand { letter-spacing: 8px; }
+}
+
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 260px; text-align: center; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,15 @@
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8C98A;
+  --gold-dim: #8B6F47;
+  --gold-faint: rgba(201, 169, 110, 0.12);
+  --gold-border: rgba(201, 169, 110, 0.25);
+  --black: #080808;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --white: #F5F0E8;
+  --white-dim: rgba(245, 240, 232, 0.65);
+  --white-faint: rgba(245, 240, 232, 0.08);
+  --transition: 0.28s ease;
+}

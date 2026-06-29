@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raven Gym — السنبلاوين</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     RAVEN INTRO ANIMATION
+═══════════════════════════════════════ -->
+<div id="raven-intro">
+  <canvas id="raven-canvas"></canvas>
+  <div id="intro-logo">
+    <div id="intro-brand">RAVEN</div>
+    <div id="intro-sub">— GYM —</div>
+  </div>
+  <div id="intro-skip">اضغط للتخطي / Skip</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN SITE
+═══════════════════════════════════════ -->
+<div id="main-site" style="opacity:0">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">RAVEN</div>
+      <ul class="nav-links">
+        <li><a href="#services"><span class="ar-text">خدماتنا</span><span class="en-text">Services</span></a></li>
+        <li><a href="#pricing"><span class="ar-text">الأسعار</span><span class="en-text">Pricing</span></a></li>
+        <li><a href="#spa"><span class="ar-text">السبا</span><span class="en-text">Spa</span></a></li>
+        <li><a href="#bmi"><span class="ar-text">حاسبة BMI</span><span class="en-text">BMI Calc</span></a></li>
+        <li><a href="#contact"><span class="ar-text">تواصل</span><span class="en-text">Contact</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+        <button class="nav-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+          <span class="ar-text">اشترك الآن</span><span class="en-text">Join Now</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow ar-text">السنبلاوين، الدقهلية — مركز اللياقة الأول</div>
+      <div class="hero-eyebrow en-text">Senbellawein, Dakahlia — Premier Fitness Center</div>
+      <h1 class="hero-title">
+        <span class="ar-text">RAVEN <em>GYM</em><br><small>لا حدود للقوة</small></span>
+        <span class="en-text">RAVEN <em>GYM</em><br><small>No Limits. Pure Strength.</small></span>
+      </h1>
+      <p class="hero-sub ar-text">مركز لياقة متكامل — جيم احترافي، سبا، كافيه، ستور مكملات. كل اللي محتاجه في مكان واحد.</p>
+      <p class="hero-sub en-text">A complete wellness destination — professional gym, spa, café, and supplements store. Everything you need, under one roof.</p>
+      <div class="ornament-line"><span></span><div class="diamond"></div><span></span></div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+          <span class="ar-text">شوف الباقات</span><span class="en-text">View Plans</span>
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <span class="ar-text">تواصل معنا</span><span class="en-text">Contact Us</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label ar-text">رياضات</div><div class="stat-label en-text">Sports</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label ar-text">باقات اشتراك</div><div class="stat-label en-text">Plans</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label ar-text">متابعة أونلاين</div><div class="stat-label en-text">Online Support</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">1</div><div class="stat-label ar-text">وجهة متكاملة</div><div class="stat-label en-text">Destination</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-dark reveal">
+    <div class="section-inner">
+      <div class="section-eyebrow ar-text">ما نقدمه</div>
+      <div class="section-eyebrow en-text">What We Offer</div>
+      <h2 class="section-title ar-text">خدماتنا</h2>
+      <h2 class="section-title en-text">Our Services</h2>
+      <div class="ornament-line"><span></span><div class="diamond"></div><span></span></div>
+      <div class="services-grid">
+        <div class="service-card reveal-child"><span class="svc-icon">💪</span><div class="svc-name ar-text">بناء الجسم</div><div class="svc-name en-text">Bodybuilding</div><div class="svc-en">BODYBUILDING</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">🏋️</span><div class="svc-name ar-text">كروس فيت</div><div class="svc-name en-text">CrossFit</div><div class="svc-en">CROSSFIT</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">🤼</span><div class="svc-name ar-text">مصارعة</div><div class="svc-name en-text">Wrestling</div><div class="svc-en">WRESTLING</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">🥊</span><div class="svc-name ar-text">ملاكمة</div><div class="svc-name en-text">Boxing</div><div class="svc-en">BOXING</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">🛁</span><div class="svc-name ar-text">سبا وجاكوزي</div><div class="svc-name en-text">Spa & Jacuzzi</div><div class="svc-en">SPA & JACUZZI</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">☕</span><div class="svc-name ar-text">رافن كافيه</div><div class="svc-name en-text">Raven Café</div><div class="svc-en">RAVEN CAFÉ</div></div>
+        <div class="service-card reveal-child"><span class="svc-icon">🛒</span><div class="svc-name ar-text">ستور مكملات</div><div class="svc-name en-text">Supplements Store</div><div class="svc-en">SUPPLEMENTS STORE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section-black reveal">
+    <div class="section-inner">
+      <div class="section-eyebrow ar-text">اشتراكات شهرية</div>
+      <div class="section-eyebrow en-text">Monthly Memberships</div>
+      <h2 class="section-title ar-text">اختر باقتك</h2>
+      <h2 class="section-title en-text">Choose Your Plan</h2>
+      <p class="section-sub ar-text">باقات مصممة تناسب كل مستوى ومتطلب — من المبتدئ للاحترافي</p>
+      <p class="section-sub en-text">Plans designed for every level and goal — from beginner to elite</p>
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="price-card reveal-child">
+          <div class="tier-label ar-text">الباقة الأولى</div>
+          <div class="tier-label en-text">Starter Plan</div>
+          <div class="plan-name">Basic</div>
+          <div class="price-amount">550 <span class="price-cur">ج</span></div>
+          <div class="price-period ar-text">شهرياً</div>
+          <div class="price-period en-text">/ month</div>
+          <hr class="price-hr">
+          <ul class="feat-list">
+            <li class="on"><span class="dot yes"></span><span class="ar-text">دخول الجيم كامل</span><span class="en-text">Full gym access</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">جميع الأجهزة والمعدات</span><span class="en-text">All equipment</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">برنامج غذائي</span><span class="en-text">Diet program</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">متابعة أونلاين</span><span class="en-text">Online coaching</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">مدرب شخصي</span><span class="en-text">Personal trainer</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">جلسة سبا</span><span class="en-text">Spa session</span></li>
+          </ul>
+        </div>
+        <!-- Plus -->
+        <div class="price-card reveal-child">
+          <div class="tier-label ar-text">الباقة الثانية</div>
+          <div class="tier-label en-text">Plus Plan</div>
+          <div class="plan-name">Raven Plus</div>
+          <div class="price-amount">1,000 <span class="price-cur">ج</span></div>
+          <div class="price-period ar-text">شهرياً</div>
+          <div class="price-period en-text">/ month</div>
+          <hr class="price-hr">
+          <ul class="feat-list">
+            <li class="on"><span class="dot yes"></span><span class="ar-text">دخول الجيم كامل</span><span class="en-text">Full gym access</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">جميع الأجهزة والمعدات</span><span class="en-text">All equipment</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">برنامج غذائي أسبوعي</span><span class="en-text">Weekly diet plan</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">متابعة أونلاين مستمرة</span><span class="en-text">Continuous online support</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">مدرب شخصي</span><span class="en-text">Personal trainer</span></li>
+            <li class="off"><span class="dot no"></span><span class="ar-text">جلسة سبا</span><span class="en-text">Spa session</span></li>
+          </ul>
+          <div class="price-note ar-text">خصم 10% على جلسات السبا</div>
+          <div class="price-note en-text">10% off spa sessions</div>
+        </div>
+        <!-- VIP -->
+        <div class="price-card featured reveal-child">
+          <div class="featured-badge ar-text">الأفضل قيمة</div>
+          <div class="featured-badge en-text">Best Value</div>
+          <div class="tier-label ar-text">الباقة الذهبية</div>
+          <div class="tier-label en-text">Gold Plan</div>
+          <div class="plan-name">VIP</div>
+          <div class="price-amount">1,800 <span class="price-cur">ج</span></div>
+          <div class="price-period ar-text">شهرياً</div>
+          <div class="price-period en-text">/ month</div>
+          <hr class="price-hr">
+          <ul class="feat-list">
+            <li class="on"><span class="dot yes"></span><span class="ar-text">دخول الجيم كامل</span><span class="en-text">Full gym access</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">جميع الأجهزة والمعدات</span><span class="en-text">All equipment</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">برنامج غذائي أسبوعي</span><span class="en-text">Weekly diet plan</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">متابعة أونلاين مستمرة</span><span class="en-text">Continuous online support</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">مدرب شخصي 3× أسبوعياً</span><span class="en-text">Personal trainer 3×/week</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">مشروب يومي Raven Café</span><span class="en-text">Daily Raven Café drink</span></li>
+            <li class="on"><span class="dot yes"></span><span class="ar-text">جلسة سبا مجانية / شهر</span><span class="en-text">Free spa session / month</span></li>
+          </ul>
+          <div class="price-note ar-text">توفير 1,100 ج مقارنة بالقيمة الفعلية</div>
+          <div class="price-note en-text">Save 1,100 EGP vs. individual pricing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPA & EXTRAS -->
+  <section id="spa" class="section-dark reveal">
+    <div class="section-inner">
+      <div class="section-eyebrow ar-text">خدمات إضافية</div>
+      <div class="section-eyebrow en-text">Additional Services</div>
+      <h2 class="section-title ar-text">السبا والكلاسات</h2>
+      <h2 class="section-title en-text">Spa & Classes</h2>
+      <div class="ornament-line"><span></span><div class="diamond"></div><span></span></div>
+      <div class="extras-grid">
+        <div class="extra-card reveal-child">
+          <div class="extra-title ar-text">🛁 Raven Spa</div>
+          <div class="extra-title en-text">🛁 Raven Spa</div>
+          <div class="extra-row"><div><div class="er-name ar-text">جلسة واحدة</div><div class="er-name en-text">Single session</div><div class="er-sub ar-text">مساج أو ساونا أو جاكوزي</div><div class="er-sub en-text">Massage / Sauna / Jacuzzi</div></div><div class="er-price">350 ج</div></div>
+          <div class="extra-row"><div><div class="er-name ar-text">سبا بلس</div><div class="er-name en-text">Spa Plus</div><div class="er-sub ar-text">4 جلسات شهرياً</div><div class="er-sub en-text">4 sessions / month</div></div><div class="er-price">900 ج</div></div>
+          <div class="extra-row"><div><div class="er-name ar-text">سبا بريميوم</div><div class="er-name en-text">Spa Premium</div><div class="er-sub ar-text">8 جلسات + أولوية حجز</div><div class="er-sub en-text">8 sessions + priority booking</div></div><div class="er-price">1,500 ج</div></div>
+        </div>
+        <div class="extra-card reveal-child">
+          <div class="extra-title ar-text">🏃 كلاسات جماعية</div>
+          <div class="extra-title en-text">🏃 Group Classes</div>
+          <div class="extra-row"><div><div class="er-name ar-text">كلاس واحد</div><div class="er-name en-text">Single class</div><div class="er-sub ar-text">يوغا / زومبا / بوكس</div><div class="er-sub en-text">Yoga / Zumba / Boxing</div></div><div class="er-price">70 ج</div></div>
+          <div class="extra-row"><div><div class="er-name ar-text">باقة 8 كلاسات</div><div class="er-name en-text">8-class pack</div><div class="er-sub ar-text">صالحة شهر كامل</div><div class="er-sub en-text">Valid 1 month</div></div><div class="er-price">450 ج</div></div>
+          <div class="extra-row"><div><div class="er-name ar-text">Unlimited</div><div class="er-name en-text">Unlimited</div><div class="er-sub ar-text">كلاسات غير محدودة / شهر</div><div class="er-sub en-text">Unlimited classes / month</div></div><div class="er-price">700 ج</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BMI -->
+  <section id="bmi" class="section-black reveal">
+    <div class="section-inner">
+      <div class="section-eyebrow ar-text">حاسبة اللياقة</div>
+      <div class="section-eyebrow en-text">Fitness Calculator</div>
+      <h2 class="section-title ar-text">احسب BMI بتاعك</h2>
+      <h2 class="section-title en-text">Calculate Your BMI</h2>
+      <p class="section-sub ar-text">اعرف مؤشر كتلة جسمك وابدأ رحلتك معنا في Raven Gym</p>
+      <p class="section-sub en-text">Know your body mass index and start your journey with Raven Gym</p>
+      <div class="bmi-wrap reveal-child">
+        <div class="bmi-row">
+          <div class="bmi-field">
+            <label class="ar-text">الطول (سم)</label>
+            <label class="en-text">Height (cm)</label>
+            <input type="number" id="height" placeholder="175" min="100" max="250">
+          </div>
+          <div class="bmi-field">
+            <label class="ar-text">الوزن (كج)</label>
+            <label class="en-text">Weight (kg)</label>
+            <input type="number" id="weight" placeholder="75" min="30" max="300">
+          </div>
+        </div>
+        <button class="btn-primary bmi-btn" onclick="calcBMI()">
+          <span class="ar-text">احسب الآن</span>
+          <span class="en-text">Calculate Now</span>
+        </button>
+        <div class="bmi-result" id="bmi-result">
+          <div class="bmi-num" id="bmi-num">—</div>
+          <div class="bmi-cat" id="bmi-cat">—</div>
+          <div class="bmi-bar-wrap"><div class="bmi-bar" id="bmi-bar"></div></div>
+          <div class="bmi-advice" id="bmi-advice"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-dark reveal">
+    <div class="section-inner">
+      <div class="section-eyebrow ar-text">احنا هنا</div>
+      <div class="section-eyebrow en-text">Find Us</div>
+      <h2 class="section-title ar-text">تواصل معنا</h2>
+      <h2 class="section-title en-text">Get In Touch</h2>
+      <div class="ornament-line"><span></span><div class="diamond"></div><span></span></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div><div class="c-label ar-text">اتصل بنا</div><div class="c-label en-text">Call Us</div><div class="c-value"><a href="tel:01036605024">01036605024</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div><div class="c-label ar-text">عنواننا</div><div class="c-label en-text">Location</div><div class="c-value ar-text">السنبلاوين، الدقهلية</div><div class="c-value en-text">Senbellawein, Dakahlia</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div><div class="c-label ar-text">مواعيد العمل</div><div class="c-label en-text">Hours</div><div class="c-value ar-text">كل يوم — من الصبح للليل</div><div class="c-value en-text">Daily — Morning to Night</div></div>
+          </div>
+        </div>
+        <div class="map-box">
+          <div style="font-size:44px;margin-bottom:12px">🗺️</div>
+          <p class="map-text ar-text"><strong>Raven Gym</strong><br>السنبلاوين، الدقهلية<br><br>اتصل على <strong>01036605024</strong><br>ونبعتلك الموقع على واتساب</p>
+          <p class="map-text en-text"><strong>Raven Gym</strong><br>Senbellawein, Dakahlia<br><br>Call <strong>01036605024</strong><br>and we'll send you directions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">RAVEN</div>
+    <div class="footer-sub ar-text">Wellness Center — السنبلاوين، الدقهلية</div>
+    <div class="footer-sub en-text">Wellness Center — Senbellawein, Dakahlia</div>
+    <ul class="footer-links">
+      <li><a href="#services"><span class="ar-text">الخدمات</span><span class="en-text">Services</span></a></li>
+      <li><a href="#pricing"><span class="ar-text">الأسعار</span><span class="en-text">Pricing</span></a></li>
+      <li><a href="#spa"><span class="ar-text">السبا</span><span class="en-text">Spa</span></a></li>
+      <li><a href="#bmi">BMI</a></li>
+      <li><a href="#contact"><span class="ar-text">تواصل</span><span class="en-text">Contact</span></a></li>
+    </ul>
+    <div class="footer-bottom ar-text">© 2025 Raven Gym. جميع الحقوق محفوظة.</div>
+    <div class="footer-bottom en-text">© 2025 Raven Gym. All rights reserved.</div>
+  </footer>
+
+</div><!-- end #main-site -->
+
+<script src="js/animation.js"></script>
+<script src="js/app.js"></script>
+<script src="js/bmi.js"></script>
+</body>
+</html>
