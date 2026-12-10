@@ -1,46 +1,45 @@
-# Raven Gym — Landing Website
+# Raven Gym — landing page
 
-موقع تعريفي لـ Raven Gym، السنبلاوين، الدقهلية.
+Single-page website for Raven Gym, a gym in Senbellawein, Dakahlia, Egypt.
 
-## هيكل المشروع
+Live: https://ahmedsaeed004.github.io/raven-gym/
+
+## What it is
+
+A bilingual landing page (Arabic RTL, English LTR) with a canvas intro animation, a services section, three pricing plans, a spa and classes section, a BMI calculator and contact details.
+
+## Stack
+
+- HTML5 and CSS3, no framework, no build step
+- Vanilla JavaScript: canvas intro animation, scroll reveal, language toggle, BMI calculator
+- Google Fonts: Playfair Display and Cairo
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
 
 ```
-Raven-Gym/
-├── index.html          ← الصفحة الرئيسية
-├── css/
-│   ├── variables.css   ← CSS variables (ألوان، spacing)
-│   ├── global.css      ← Reset + base styles
-│   ├── animations.css  ← Intro animation + scroll reveals
-│   ├── style.css       ← Component styles
-│   └── responsive.css  ← Mobile breakpoints
-├── js/
-│   ├── animation.js    ← Raven canvas intro animation
-│   ├── app.js          ← Language toggle + scroll reveal
-│   └── bmi.js          ← BMI calculator
-└── assets/
-    ├── images/         ← صور الجيم (hero, gallery, coaches...)
-    ├── videos/         ← hero.mp4
-    └── icons/
+python -m http.server 8000
 ```
 
-## الفيتشرز
+Then open http://localhost:8000.
 
-- **Raven Intro Animation** — غراب يطير بـ canvas ويتحول لجزيئات ذهبية
-- **ثنائي اللغة** — عربي (RTL) / English (LTR) بزرار واحد
-- **Scroll Reveal** — sections تظهر تدريجياً عند التصفح
-- **Pricing** — الباقات الحقيقية (Basic 550 / Plus 1000 / VIP 1800)
-- **BMI Calculator** — بنصيحة مخصصة لكل نتيجة
-- **Navbar** — يتبعك أثناء التصفح ويغمق عند السكرول
-- **Responsive** — يشتغل على موبايل وديسكتوب
+## Files
 
-## الخطوات الجاية
+```
+index.html          the page
+css/variables.css   colours and spacing tokens
+css/global.css      reset and base styles
+css/animations.css  intro animation and scroll reveals
+css/style.css       component styles
+css/responsive.css  breakpoints
+js/animation.js     Raven canvas intro
+js/app.js           language toggle and scroll reveal
+js/bmi.js           BMI calculator
+```
 
-1. ضع صور الجيم في `assets/images/`
-2. ضع فيديو الهيرو في `assets/videos/hero.mp4` وأضف `<video>` tag في Hero section
-3. ارفع الفولدر على أي هوست (Netlify, Vercel, cPanel...)
-4. ربطه بتطبيق Raven Gym بزرار "تسجيل الدخول"
+## Not in the repo
 
-## تواصل
+There is no `assets/` folder yet, so the page loads no photos or video. Gym photos and a hero video still need to be added.
 
-📞 01036605024  
-📍 السنبلاوين، الدقهلية
+Deployed with GitHub Pages from the `main` branch.
