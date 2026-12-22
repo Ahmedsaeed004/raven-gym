@@ -184,3 +184,8 @@ p{margin:0 0 1em}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wa-fab::before{animation:none}}
 
 .i-ic{width:1.05em;height:1.05em;vertical-align:-0.15em;margin-inline-end:5px;flex:0 0 auto}
+
+/* --- identity tweak: playful grocery --- */
+h1,h2,h3,h4,.brand-txt b{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;letter-spacing:0}
+h1{line-height:1.35}
+section{padding-top:62px;padding-bottom:62px}

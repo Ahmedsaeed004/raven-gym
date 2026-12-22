@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>كافيه الواحة | قهوة ومطبخ مفتوح — المنصورة</title>
-<meta name="description" content="كافيه الواحة: قهوة مختصة، فطار طول اليوم، أطباق رئيسية وحلويات. حجز طاولة أو طلب على واتساب. عيّنة تصميم لموقع كافيه ومطعم.">
+<meta name="description" content="كافيه الواحة: قهوة مختصة، فطار طول اليوم، أطباق رئيسية وحلويات. منيو كامل بالأسعار وحجز طاولة على واتساب. عيّنة تصميم لموقع كافيه ومطعم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -16,214 +16,194 @@
 
 <div class="demo-flag">عيّنة تصميم — نموذج توضيحي</div>
 
-<header class="site-head" id="head">
-  <div class="wrap head-in">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 12h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M21 13h2.5a3 3 0 0 1 0 6H21"/><path d="M11 8c0-1.2 1-1.6 1-3M15 8c0-1.2 1-1.6 1-3"/></svg>
-      </span>
-      <span class="brand-txt"><b>كافيه الواحة</b><small>AL WAHA CAFE</small></span>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top">
+      <span class="logo-ar">الواحة</span>
+      <span class="logo-en">CAFE · KITCHEN</span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#about">عن المكان</a>
       <a href="#menu">المنيو</a>
-      <a href="#gallery">صور</a>
+      <a href="#about">الحكاية</a>
       <a href="#book">حجز طاولة</a>
-      <a href="#visit">اللوكيشن</a>
+      <a href="#visit">تعالى</a>
     </nav>
-    <div class="head-cta">
-      <a class="btn btn-ghost" href="tel:01000000000" dir="ltr">0100 000 0000</a>
-      <a class="btn btn-solid" href="#book">احجز طاولة</a>
-      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="top-cta">
+      <a class="tel" href="tel:01000000000" dir="ltr">0100 000 0000</a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <div class="hero-bg"><img src="img/hero.jpg" alt="داخل كافيه الواحة" fetchpriority="high"></div>
-    <div class="wrap hero-in">
-      <div class="hero-copy reveal">
-        <span class="eyebrow">مفتوح يوميًا ٨ صباحًا — ١ بعد منتصف الليل</span>
-        <h1>قهوة مختصة <span class="hl">ومطبخ شغال</span><br>طول اليوم</h1>
-        <p class="lead">فطار من ٨ لـ ١٢، أطباق رئيسية بعد كده، وحلويات وقهوة لحد آخر الليل. مكان هادي للشغل في النهار، وقعدة عشاء في الليل.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid lg" href="#menu">شوف المنيو</a>
-          <a class="btn btn-line lg" href="#book">احجز طاولتك</a>
+  <section class="cover">
+    <img src="img/hero.jpg" alt="داخل كافيه الواحة" fetchpriority="high">
+    <div class="cover-shade"></div>
+    <div class="cover-copy">
+      <span class="kicker">مفتوح ٨ ص — ١ ص · المنصورة</span>
+      <h1>قهوة على نار هادية،<br>ومطبخ بيفتح مع الصبح</h1>
+      <p>فطار مصري لحد ١٢، أطباق رئيسية بعد كده، وحلويات وقهوة لحد آخر الليل. قعدة هادية في النهار، ونور خفيف بالليل.</p>
+      <div class="cover-links">
+        <a href="#menu" class="link-solid">اقرا المنيو</a>
+        <a href="#book" class="link-line">احجز طاولة</a>
+      </div>
+    </div>
+    <div class="cover-strip">
+      <span>قهوة تحميص محلي</span><span>فطار طول الصبح</span><span>جلسة خارجية</span><span>واي فاي</span>
+    </div>
+  </section>
+
+  <section class="story" id="about">
+    <div class="story-in">
+      <div class="story-text">
+        <span class="kicker">الحكاية</span>
+        <h2>بدأنا بمكنة قهوة واحدة</h2>
+        <p>سنة ٢٠١٩ فتحنا ركن صغير في شارع الجمهورية، مكنة قهوة و٤ طاولات. بعد سنتين زوّدنا مطبخ كامل، وبقى المكان اللي الناس تفطر فيه الصبح وترجع له بالليل.</p>
+        <p>القهوة بنحمّصها عندنا، والمطبخ بيشتغل طازة يوم بيوم. مفيش حاجة متجمّدة، وكل صنف ليه وقت تحضير بنحترمه.</p>
+      </div>
+      <div class="story-imgs">
+        <img src="img/pour.jpg" alt="تحضير القهوة" loading="lazy">
+        <img src="img/table.jpg" alt="طاولة مجهزة" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="menu">
+    <div class="menu-head">
+      <span class="kicker">المنيو</span>
+      <h2>المنيو كامل</h2>
+      <p>الأسعار بالجنيه المصري. في أصناف يومية على السبورة مش موجودة هنا.</p>
+    </div>
+
+    <div class="menu-body">
+      <aside class="rail" id="rail">
+        <button class="rail-btn is-on" data-cat="all">كل الأصناف</button>
+        <button class="rail-btn" data-cat="breakfast">فطار</button>
+        <button class="rail-btn" data-cat="sandwich">ساندويتشات</button>
+        <button class="rail-btn" data-cat="main">أطباق رئيسية</button>
+        <button class="rail-btn" data-cat="sweet">حلويات</button>
+        <button class="rail-btn" data-cat="drinks">مشروبات</button>
+      </aside>
+
+      <div class="menu-list" id="menuList">
+        <div class="m-group" data-cat="breakfast">
+          <h3>فطار</h3>
+          <div class="mi"><div class="mi-main"><b>شكشوكة بالجبنة</b><span class="dots"></span><i>٦٥</i></div><p>بيض في صلصة طماطم متبّلة، جبنة بيضاء، وعيش بلدي محمّص.</p></div>
+          <div class="mi"><div class="mi-main"><b>فول بالزيت الحار</b><span class="dots"></span><i>٤٠</i></div><p>فول مدمس على الطريقة المصرية مع طحينة وليمون.</p></div>
+          <div class="mi"><div class="mi-main"><b>بان كيك بالعسل</b><span class="dots"></span><i>٧٥</i></div><p>ثلاث طبقات بان كيك، عسل جبلي، وزبدة.</p></div>
+          <div class="mi"><div class="mi-main"><b>أومليت جبنة</b><span class="dots"></span><i>٥٥</i></div><p>ثلاث بيضات، موزاريلا وشيدر، مع توست.</p></div>
         </div>
-        <ul class="hero-stats">
-          <li><b>٨٤</b><span>صنف في المنيو</span></li>
-          <li><b>٤٠</b><span>طاولة</span></li>
-          <li><b>١٧</b><span>ساعة عمل</span></li>
-        </ul>
+
+        <div class="m-group" data-cat="sandwich">
+          <h3>ساندويتشات</h3>
+          <div class="mi"><div class="mi-main"><b>كلوب ساندويتش</b><span class="dots"></span><i>٩٥</i></div><p>دجاج مشوي، بيكان، طماطم، ومايونيز خفيف. مع بطاطس.</p></div>
+          <div class="mi"><div class="mi-main"><b>شاورما دجاج</b><span class="dots"></span><i>٨٥</i></div><p>دجاج متبّل، صوص ثوم، مخلل، في خبز صاج.</p></div>
+          <div class="mi"><div class="mi-main"><b>برجر لحم</b><span class="dots"></span><i>١٢٠</i></div><p>قطعة ١٨٠ جرام، شيدر، بصل مكرمل، وصوص خاص.</p></div>
+          <div class="mi"><div class="mi-main"><b>ساندويتش تونة</b><span class="dots"></span><i>٧٠</i></div><p>تونة، خيار مخلل، وجرجير على عيش ساوردو.</p></div>
+        </div>
+
+        <div class="m-group" data-cat="main">
+          <h3>أطباق رئيسية</h3>
+          <div class="mi"><div class="mi-main"><b>ستيك مشوي</b><span class="dots"></span><i>٢٦٠</i></div><p>٢٥٠ جرام ستيك، صوص فلفل، بطاطس ودجز وسلطة.</p></div>
+          <div class="mi"><div class="mi-main"><b>دجاج مشوي</b><span class="dots"></span><i>١٨٠</i></div><p>نص دجاجة متبّلة بالأعشاب مع أرز بالشعرية.</p></div>
+          <div class="mi"><div class="mi-main"><b>مكرونة ألفريدو</b><span class="dots"></span><i>١٤٠</i></div><p>باستا بصوص كريمة ومشروم، مع دجاج مشوي.</p></div>
+          <div class="mi"><div class="mi-main"><b>ناتشوز لودد</b><span class="dots"></span><i>١٣٠</i></div><p>ناتشوز، جبنة شيدر سايحة، جواكامولي، وصوص حار.</p></div>
+        </div>
+
+        <div class="m-group" data-cat="sweet">
+          <h3>حلويات</h3>
+          <div class="mi"><div class="mi-main"><b>تشيز كيك لوتس</b><span class="dots"></span><i>٨٥</i></div><p>تشيز كيك بارد بصوص لوتس وكراميل.</p></div>
+          <div class="mi"><div class="mi-main"><b>براوني بالمكسرات</b><span class="dots"></span><i>٧٥</i></div><p>براوني شوكولاتة غامقة مع بندق، يتقدّم ساخن.</p></div>
+          <div class="mi"><div class="mi-main"><b>كريب نوتيلا</b><span class="dots"></span><i>٨٠</i></div><p>كريب رقيق، نوتيلا، موز، وسكر بودرة.</p></div>
+        </div>
+
+        <div class="m-group" data-cat="drinks">
+          <h3>مشروبات</h3>
+          <div class="mi"><div class="mi-main"><b>إسبريسو دوبل</b><span class="dots"></span><i>٤٥</i></div><p>تحميص وسط، نوتات كراميل وشوكولاتة.</p></div>
+          <div class="mi"><div class="mi-main"><b>لاتيه</b><span class="dots"></span><i>٦٠</i></div><p>إسبريسو مع حليب مبخّر. ساخن أو مثلج.</p></div>
+          <div class="mi"><div class="mi-main"><b>كابتشينو</b><span class="dots"></span><i>٥٥</i></div><p>نسبة حليب أكتر من اللاتيه، رغوة كتيفة.</p></div>
+          <div class="mi"><div class="mi-main"><b>موهيتو</b><span class="dots"></span><i>٧٠</i></div><p>نعناع طازة، ليمون، وصودا. من غير كحول.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="wrap about-in">
-      <div class="about-copy reveal">
-        <span class="eyebrow">عن المكان</span>
-        <h2>كافيه ومطبخ في نفس المكان</h2>
-        <p>الواحة بدأت سنة ٢٠١٩ ككافيه صغير، وبعدها زوّدنا مطبخ كامل عشان الناس تقدر تفطر وتتغدى في نفس القعدة. كل حاجة بنعملها في المطبخ طازة يوم بيوم، والقهوة بنحمّصها عندنا.</p>
-        <ul class="ticks">
-          <li>قهوة مختصة بتحميص محلي</li>
-          <li>فطار مصري وإنجليزي طول الصبح</li>
-          <li>جلسة خارجية وواي فاي سريع</li>
-          <li>أماكن للعائلات في الدور الأول</li>
-        </ul>
-        <a class="btn btn-line" href="#gallery">شوف صور المكان</a>
-      </div>
-      <div class="about-media reveal">
-        <img src="img/pour.jpg" alt="تحضير القهوة في البار" loading="lazy">
-        <img src="img/table.jpg" alt="طاولة عشاء مجهزة" loading="lazy">
-      </div>
+  <section class="band">
+    <img src="img/food.jpg" alt="طبق من مطبخ الواحة" loading="lazy">
+    <div class="band-txt">
+      <p>«المطبخ بيفتح ٨ الصبح، والقعدة بتفضل هادية لحد ما الشمس تغيب.»</p>
+      <span>— من دفتر الواحة</span>
     </div>
   </section>
 
-  <section id="menu" class="menu">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">المنيو</span>
-        <h2>كل اللي بنقدّمه</h2>
-        <p>الأسعار بالجنيه المصري. المنيو بيتغيّر حسب الموسم، وفي أصناف يومية على السبورة.</p>
-      </div>
-
-      <div class="tabs reveal" id="tabs" role="tablist">
-        <button class="tab is-on" data-cat="all" role="tab" aria-selected="true">الكل</button>
-        <button class="tab" data-cat="breakfast" role="tab" aria-selected="false">فطار</button>
-        <button class="tab" data-cat="sandwich" role="tab" aria-selected="false">ساندويتشات</button>
-        <button class="tab" data-cat="main" role="tab" aria-selected="false">أطباق رئيسية</button>
-        <button class="tab" data-cat="sweet" role="tab" aria-selected="false">حلويات</button>
-        <button class="tab" data-cat="drinks" role="tab" aria-selected="false">مشروبات</button>
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <article class="dish" data-cat="breakfast"><div class="dish-top"><h3>شكشوكة بالجبنة</h3><span class="price">٦٥</span></div><p>بيض في صلصة طماطم متبّلة، جبنة بيضاء، وعيش بلدي محمّص.</p></article>
-        <article class="dish" data-cat="breakfast"><div class="dish-top"><h3>فول بالزيت الحار</h3><span class="price">٤٠</span></div><p>فول مدمس على الطريقة المصرية مع طحينة وليمون.</p></article>
-        <article class="dish" data-cat="breakfast"><div class="dish-top"><h3>بان كيك بالعسل</h3><span class="price">٧٥</span></div><p>ثلاث طبقات بان كيك، عسل جبلي، وزبدة.</p></article>
-        <article class="dish" data-cat="breakfast"><div class="dish-top"><h3>أومليت جبنة</h3><span class="price">٥٥</span></div><p>ثلاث بيضات، موزاريلا وشيدر، مع توست.</p></article>
-
-        <article class="dish" data-cat="sandwich"><div class="dish-top"><h3>كلوب ساندويتش</h3><span class="price">٩٥</span></div><p>دجاج مشوي، بيكان، طماطم، ومايونيز خفيف. مع بطاطس.</p></article>
-        <article class="dish" data-cat="sandwich"><div class="dish-top"><h3>شاورما دجاج</h3><span class="price">٨٥</span></div><p>دجاج متبّل، صوص ثوم، مخلل، في خبز صاج.</p></article>
-        <article class="dish" data-cat="sandwich"><div class="dish-top"><h3>برجر لحم</h3><span class="price">١٢٠</span></div><p>قطعة ١٨٠ جرام، شيدر، بصل مكرمل، وصوص خاص.</p></article>
-        <article class="dish" data-cat="sandwich"><div class="dish-top"><h3>ساندويتش تونة</h3><span class="price">٧٠</span></div><p>تونة، خيار مخلل، وجرجير على عيش ساوردو.</p></article>
-
-        <article class="dish" data-cat="main"><div class="dish-top"><h3>ستيك مشوي</h3><span class="price">٢٦٠</span></div><p>٢٥٠ جرام ستيك، صوص فلفل، بطاطس ودجز وسلطة.</p></article>
-        <article class="dish" data-cat="main"><div class="dish-top"><h3>دجاج مشوي كامل</h3><span class="price">١٨٠</span></div><p>نص دجاجة متبّلة بالأعشاب مع أرز بالشعرية.</p></article>
-        <article class="dish" data-cat="main"><div class="dish-top"><h3>مكرونة ألفريدو</h3><span class="price">١٤٠</span></div><p>باستا بصوص كريمة ومشروم، مع دجاج مشوي.</p></article>
-        <article class="dish" data-cat="main"><div class="dish-top"><h3>ناتشوز لودد</h3><span class="price">١٣٠</span></div><p>ناتشوز، جبنة شيدر سايحة، جواكامولي، وصوص حار.</p></article>
-
-        <article class="dish" data-cat="sweet"><div class="dish-top"><h3>تشيز كيك لوتس</h3><span class="price">٨٥</span></div><p>تشيز كيك بارد بصوص لوتس وكراميل.</p></article>
-        <article class="dish" data-cat="sweet"><div class="dish-top"><h3>براوني بالمكسرات</h3><span class="price">٧٥</span></div><p>براوني شوكولاتة غامقة مع بندق، يتقدّم ساخن.</p></article>
-        <article class="dish" data-cat="sweet"><div class="dish-top"><h3>كريب نوتيلا</h3><span class="price">٨٠</span></div><p>كريب رقيق، نوتيلا، موز، وسكر بودرة.</p></article>
-
-        <article class="dish" data-cat="drinks"><div class="dish-top"><h3>إسبريسو دوبل</h3><span class="price">٤٥</span></div><p>تحميص وسط، نوتات كراميل وشوكولاتة.</p></article>
-        <article class="dish" data-cat="drinks"><div class="dish-top"><h3>لاتيه</h3><span class="price">٦٠</span></div><p>إسبريسو مع حليب مبخّر. ساخن أو مثلج.</p></article>
-        <article class="dish" data-cat="drinks"><div class="dish-top"><h3>كابتشينو</h3><span class="price">٥٥</span></div><p>نسبة حليب أكتر من اللاتيه، رغوة كتيفة.</p></article>
-        <article class="dish" data-cat="drinks"><div class="dish-top"><h3>موهيتو</h3><span class="price">٧٠</span></div><p>نعناع طازة، ليمون، وصودا. من غير كحول.</p></article>
-      </div>
-
-      <p class="menu-note reveal">في أصناف يومية مش على المنيو — اسأل الويتر أو كلّمنا على واتساب.</p>
-    </div>
+  <section class="gallery-strip">
+    <figure><img src="img/latte.jpg" alt="لاتيه" loading="lazy"><figcaption>قهوة مختصة</figcaption></figure>
+    <figure><img src="img/dessert.jpg" alt="حلويات" loading="lazy"><figcaption>حلويات اليوم</figcaption></figure>
+    <figure><img src="img/cup.jpg" alt="ركن الشغل" loading="lazy"><figcaption>ركن الشغل</figcaption></figure>
+    <figure><img src="img/bar.jpg" alt="البار" loading="lazy"><figcaption>البار</figcaption></figure>
   </section>
 
-  <section id="gallery" class="gallery">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">صور</span>
-        <h2>من المطبخ ومن القعدة</h2>
+  <section class="book" id="book">
+    <div class="book-in">
+      <div class="book-text">
+        <span class="kicker">حجز</span>
+        <h2>احجز طاولتك قبل ما تيجي</h2>
+        <p>اختار اليوم والوقت، وهنبعتلك تأكيد على واتساب في دقايق. الحجز مجاني.</p>
       </div>
-      <div class="gal reveal">
-        <figure class="g-a"><img src="img/food.jpg" alt="طبق رئيسي من مطبخ الواحة" loading="lazy"><figcaption>أطباق رئيسية</figcaption></figure>
-        <figure><img src="img/latte.jpg" alt="كوب لاتيه" loading="lazy"><figcaption>قهوة مختصة</figcaption></figure>
-        <figure><img src="img/dessert.jpg" alt="حلويات" loading="lazy"><figcaption>حلويات اليوم</figcaption></figure>
-        <figure class="g-b"><img src="img/cup.jpg" alt="قهوة على الطاولة" loading="lazy"><figcaption>ركن الشغل</figcaption></figure>
-        <figure><img src="img/bar.jpg" alt="بارستا بتحضير القهوة" loading="lazy"><figcaption>البار</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="book" class="book">
-    <div class="wrap book-in">
-      <div class="book-copy reveal">
-        <span class="eyebrow">حجز طاولة</span>
-        <h2>احجز قبل ما تيجي</h2>
-        <p>اختار اليوم والوقت وعدد الأشخاص، وهنبعتلك تأكيد على واتساب في دقايق. الحجز مجاني وملوش أي رسوم.</p>
-        <ul class="ticks">
-          <li>تأكيد على واتساب في أقل من ١٠ دقايق</li>
-          <li>طاولات عائلات في الدور الأول</li>
-          <li>مناسبات صغيرة (عيد ميلاد، لمّة شغل) بحجز مسبق</li>
-        </ul>
-      </div>
-      <form class="card-form reveal" id="bookForm">
-        <div class="row">
+      <form class="book-form" id="bookForm">
+        <div class="f-row">
           <label>الاسم<input type="text" name="name" required placeholder="اسمك"></label>
           <label>الموبايل<input type="tel" name="phone" required placeholder="01xxxxxxxxx" inputmode="tel"></label>
         </div>
-        <div class="row">
+        <div class="f-row">
           <label>اليوم<input type="date" name="date" required></label>
           <label>الوقت
-            <select name="time" required>
-              <option>١٢:٠٠ ظهرًا</option>
-              <option>٢:٠٠ عصرًا</option>
-              <option>٤:٠٠ عصرًا</option>
-              <option>٦:٠٠ مساءً</option>
-              <option>٨:٠٠ مساءً</option>
-              <option>١٠:٠٠ مساءً</option>
+            <select name="time">
+              <option>١٢:٠٠ ظهرًا</option><option>٢:٠٠ عصرًا</option><option>٤:٠٠ عصرًا</option>
+              <option>٦:٠٠ مساءً</option><option>٨:٠٠ مساءً</option><option>١٠:٠٠ مساءً</option>
             </select>
           </label>
-        </div>
-        <div class="row">
-          <label>عدد الأشخاص
-            <select name="guests">
-              <option>٢</option><option>٣</option><option>٤</option><option>٥</option><option>٦</option><option>أكتر من ٦</option>
-            </select>
+          <label>الأفراد
+            <select name="guests"><option>٢</option><option>٣</option><option>٤</option><option>٥</option><option>٦</option><option>أكتر</option></select>
           </label>
-          <label>ملاحظات<input type="text" name="note" placeholder="طاولة بعيدة عن الباب مثلًا"></label>
         </div>
-        <button class="btn btn-solid lg full" type="submit">ابعت الحجز على واتساب</button>
-        <p class="form-note">بالضغط على الزر هيفتح واتساب برسالة الحجز جاهزة — مش هيتم أي دفع.</p>
+        <button type="submit">ابعت الحجز على واتساب</button>
+        <span class="f-note">مفيش أي دفع أونلاين — الحجز بيتأكد على واتساب.</span>
       </form>
     </div>
   </section>
 
-  <section id="visit" class="visit">
-    <div class="wrap visit-in">
-      <div class="visit-copy reveal">
-        <span class="eyebrow">اللوكيشن والمواعيد</span>
-        <h2>تعالى في أي وقت</h2>
-        <div class="visit-grid">
-          <div><h4>العنوان</h4><p>شارع الجمهورية، أمام حديقة المدينة<br>المنصورة — الدقهلية</p></div>
-          <div><h4>المواعيد</h4><p>السبت — الخميس: ٨ ص — ١ ص<br>الجمعة: ١ ظ — ٢ ص</p></div>
-          <div><h4>التوصيل</h4><p>داخل المنصورة، من ١٠ ص لـ ١٢ م<br>الحد الأدنى ١٠٠ جنيه</p></div>
-          <div><h4>التواصل</h4><p><a href="tel:01000000000" dir="ltr">0100 000 0000</a><br><a href="#book">حجز طاولة</a></p></div>
-        </div>
-        <a class="btn btn-line" href="https://maps.google.com/?q=%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+  <section class="visit" id="visit">
+    <div class="visit-in">
+      <div class="visit-col">
+        <span class="kicker">تعالى</span>
+        <h2>شارع الجمهورية</h2>
+        <p>أمام حديقة المدينة، المنصورة — الدقهلية</p>
+        <a class="link-line" href="https://maps.google.com/?q=%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a>
       </div>
-      <div class="visit-media reveal"><img src="img/hero.jpg" alt="واجهة الكافيه" loading="lazy"></div>
+      <div class="visit-col">
+        <h3>المواعيد</h3>
+        <ul class="sign"><li><span>السبت — الخميس</span><b>٨ ص — ١ ص</b></li><li><span>الجمعة</span><b>١ ظ — ٢ ص</b></li></ul>
+      </div>
+      <div class="visit-col">
+        <h3>التوصيل</h3>
+        <ul class="sign"><li><span>داخل المنصورة</span><b>٣٥ ج</b></li><li><span>الحد الأدنى</span><b>١٠٠ ج</b></li></ul>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-in">
-    <div>
-      <b>كافيه الواحة</b>
-      <p>قهوة مختصة ومطبخ مفتوح — المنصورة.</p>
-    </div>
-    <nav>
-      <a href="#menu">المنيو</a>
-      <a href="#book">حجز</a>
-      <a href="#visit">اللوكيشن</a>
-    </nav>
-    <p class="foot-note">© <span id="yr">2026</span> كافيه الواحة — صفحة تجريبية للعرض فقط، الاسم والأرقام والبيانات وهمية.</p>
+<footer class="foot">
+  <div class="foot-in">
+    <b>كافيه الواحة</b>
+    <span>قهوة مختصة ومطبخ مفتوح — المنصورة · <span dir="ltr">0100 000 0000</span></span>
+    <p>© <span id="yr">2026</span> كافيه الواحة — صفحة تجريبية للعرض فقط، الاسم والأرقام والبيانات وهمية.</p>
   </div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+<a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2m0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.72 2.63 4.18 3.69.58.25 1.04.4 1.4.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29"/></svg>
 </a>
 

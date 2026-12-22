@@ -19,9 +19,9 @@
     });
   }
 
-  var head = document.getElementById("head");
-  if (head) {
-    var onScroll = function () { head.classList.toggle("stuck", window.scrollY > 8); };
+  var top = document.querySelector(".top");
+  if (top) {
+    var onScroll = function () { top.classList.toggle("solid", window.scrollY > 40); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -38,27 +38,21 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // فلتر المنيو
-  var tabs = document.getElementById("tabs");
-  var grid = document.getElementById("menuGrid");
-  if (tabs && grid) {
-    tabs.addEventListener("click", function (e) {
-      var btn = e.target.closest(".tab");
+  // فلتر المنيو من الرail
+  var rail = document.getElementById("rail");
+  var list = document.getElementById("menuList");
+  if (rail && list) {
+    rail.addEventListener("click", function (e) {
+      var btn = e.target.closest(".rail-btn");
       if (!btn) return;
       var cat = btn.getAttribute("data-cat");
-      tabs.querySelectorAll(".tab").forEach(function (t) {
-        var on = t === btn;
-        t.classList.toggle("is-on", on);
-        t.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      grid.querySelectorAll(".dish").forEach(function (d) {
-        var hide = cat !== "all" && d.getAttribute("data-cat") !== cat;
-        d.classList.toggle("is-hidden", hide);
+      rail.querySelectorAll(".rail-btn").forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+      list.querySelectorAll(".m-group").forEach(function (g) {
+        g.style.display = (cat === "all" || g.getAttribute("data-cat") === cat) ? "" : "none";
       });
     });
   }
 
-  // حجز طاولة -> واتساب
   var form = document.getElementById("bookForm");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -70,8 +64,6 @@
         "اليوم: " + (d.get("date") || "") + "\n" +
         "الوقت: " + (d.get("time") || "") + "\n" +
         "عدد الأشخاص: " + (d.get("guests") || "");
-      var note = (d.get("note") || "").trim();
-      if (note) msg += "\nملاحظات: " + note;
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
   }

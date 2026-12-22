@@ -17,9 +17,9 @@
     });
   }
 
-  var head = document.getElementById("head");
-  if (head) {
-    var onScroll = function () { head.classList.toggle("stuck", window.scrollY > 8); };
+  var bar = document.querySelector(".bar");
+  if (bar) {
+    var onScroll = function () { bar.classList.toggle("stuck", window.scrollY > 6); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -34,5 +34,22 @@
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // فلتر المقاسات
+  var filters = document.getElementById("filters");
+  var grid = document.getElementById("grid");
+  if (filters && grid) {
+    filters.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      var want = chip.getAttribute("data-size");
+      filters.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === chip); });
+      grid.querySelectorAll(".p").forEach(function (card) {
+        var sizes = (card.getAttribute("data-size") || "").split(/\s+/);
+        var show = want === "all" || sizes.indexOf(want) !== -1;
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
   }
 })();

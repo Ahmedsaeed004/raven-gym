@@ -228,3 +228,9 @@ p{margin:0 0 1em}
   .js .reveal{opacity:1;transform:none;transition:none}
   .wa-fab::before{animation:none}
 }
+
+/* --- identity tweak: tighter, heavier display --- */
+h1,h2,h3,h4,.brand-txt b{font-family:"Almarai",system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-weight:800;line-height:1.16}
+section{padding-top:64px;padding-bottom:64px}
+.sec-head h2{letter-spacing:-.01em}

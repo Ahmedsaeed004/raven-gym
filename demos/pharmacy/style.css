@@ -177,3 +177,9 @@ details p{margin:0 0 14px;color:var(--muted);font-size:14px}
   .hero-media img,.hours-media img{height:270px}
   .wa-float{width:52px;height:52px;inset-inline-end:14px;bottom:14px}
 }
+
+/* --- identity tweak: friendly retail green --- */
+h1,h2,h3,h4,.brand-txt b{font-family:"Readex Pro",system-ui,sans-serif;letter-spacing:-.01em}
+h1{line-height:1.32}
+.sec-head h2{letter-spacing:0}
+section{padding-top:66px;padding-bottom:66px}

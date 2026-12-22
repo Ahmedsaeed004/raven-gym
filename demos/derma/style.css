@@ -205,3 +205,8 @@ details p{margin:0 0 14px;color:var(--muted);font-size:14px}
   .ba-side img{height:170px}
   .wa-float{width:52px;height:52px;inset-inline-end:14px;bottom:14px}
 }
+
+/* --- identity tweak: light, airy medical --- */
+h1,h2,h3,h4,.brand-txt b{font-family:"Alexandria",system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-weight:700;line-height:1.3}
+section{padding-top:88px;padding-bottom:88px}

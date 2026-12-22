@@ -19,9 +19,9 @@
     });
   }
 
-  var head = document.getElementById("head");
-  if (head) {
-    var onScroll = function () { head.classList.toggle("stuck", window.scrollY > 8); };
+  var bar = document.querySelector(".bar");
+  if (bar) {
+    var onScroll = function () { bar.classList.toggle("stuck", window.scrollY > 6); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }

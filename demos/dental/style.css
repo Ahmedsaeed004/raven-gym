@@ -216,3 +216,9 @@ p{margin:0 0 1em}
   .head-cta .btn-line{display:none}
 }
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wa-fab::before{animation:none}}
+
+/* --- identity tweak: softer, rounder clinical --- */
+h1,h2,h3,h4,.brand-txt b{font-family:"El Messiri",system-ui,sans-serif;letter-spacing:0}
+h1{line-height:1.3}
+:root{--r:22px}
+section{padding-top:84px;padding-bottom:84px}

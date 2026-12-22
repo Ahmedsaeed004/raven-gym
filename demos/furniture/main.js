@@ -1,6 +1,4 @@
 (function () {
-  var WA = "201000000000"; // رقم تجريبي للعرض فقط
-
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
@@ -19,9 +17,9 @@
     });
   }
 
-  var head = document.getElementById("head");
-  if (head) {
-    var onScroll = function () { head.classList.toggle("stuck", window.scrollY > 8); };
+  var mast = document.querySelector(".mast");
+  if (mast) {
+    var onScroll = function () { mast.classList.toggle("stuck", window.scrollY > 8); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -36,20 +34,5 @@
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  var form = document.getElementById("visitForm");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var d = new FormData(form);
-      var msg = "السلام عليكم، عايز أستفسر عن أثاث من معرض الدار.\n" +
-        "الاسم: " + (d.get("name") || "") + "\n" +
-        "الموبايل: " + (d.get("phone") || "") + "\n" +
-        "محتاج: " + (d.get("need") || "");
-      var note = (d.get("note") || "").trim();
-      if (note) msg += "\nالتفاصيل: " + note;
-      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    });
   }
 })();
