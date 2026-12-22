@@ -4,78 +4,201 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>عيّنات مواقع جاهزة — Ahmed Saeed</title>
+<title>أعمال ومنتجات — أحمد سعيد</title>
+<meta name="description" content="مواقع عربية لنشاطات حقيقية: تصميم، برمجة، ونشر. شغل منفّذ وعيّنات جاهزة لأي نشاط.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0b0c0e;--surface:#13161a;--line:#23282f;--ink:#f2f4f7;--muted:#98a1ad;--brand:#e8b96a}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-  .wrap{width:min(100% - 40px,1080px);margin-inline:auto;padding:56px 0 72px}
-  header{max-width:640px;margin-bottom:40px}
-  .eyebrow{font-family:"Cairo";font-size:12px;letter-spacing:.2em;color:var(--brand);text-transform:uppercase}
-  h1{font-family:"Cairo";font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;line-height:1.3;margin:10px 0 12px}
-  p.lead{color:var(--muted);margin:0;font-size:1.02rem}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .wrap{width:min(100% - 40px,1080px);margin-inline:auto;padding:0 0 72px}
+  a{color:inherit}
+
+  /* hero */
+  .hero{position:relative;padding:64px 0 52px;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset-inline-start:-160px;top:-180px;width:520px;height:520px;background:radial-gradient(circle,rgba(232,185,106,.13),transparent 65%);pointer-events:none}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px;position:relative}
+  .who{display:flex;align-items:center;gap:12px}
+  .mark{width:40px;height:40px;border:1px solid var(--brand);border-radius:50%;display:grid;place-items:center;font-family:"Cairo";font-weight:800;color:var(--brand);font-size:15px}
+  .who b{display:block;font-family:"Cairo";font-size:15px;font-weight:700;line-height:1.2}
+  .who span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#c9d2dd;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.02)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+  .hero-copy{max-width:680px;position:relative}
+  .eyebrow{font-family:"Cairo";font-size:11.5px;letter-spacing:.22em;color:var(--brand);text-transform:uppercase}
+  h1{font-family:"Cairo";font-size:clamp(1.8rem,4.4vw,2.9rem);font-weight:800;line-height:1.28;margin:12px 0 14px}
+  h1 em{font-style:normal;color:var(--brand)}
+  p.lead{color:var(--muted);margin:0;font-size:1.03rem;max-width:60ch}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .facts span{font-size:13px;color:#c3cbd6;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.02)}
+
+  /* sections */
+  section{padding-top:56px}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  .sec-head h2{font-family:"Cairo";font-size:clamp(1.35rem,3vw,1.8rem);font-weight:800;margin:8px 0 6px}
+  .sec-head p{color:var(--muted);margin:0;font-size:14.5px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:.25s}
   a.card:hover{transform:translateY(-4px);border-color:#39424d}
-  .thumb{aspect-ratio:16/10;overflow:hidden;background:#0e1114}
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0e1114}
   .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
   a.card:hover .thumb img{transform:scale(1.03)}
+  .badge{position:absolute;top:12px;inset-inline-start:12px;font-family:"Cairo";font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.01em}
+  .badge-real{background:var(--brand);color:#1a1206}
+  .badge-demo{background:rgba(9,10,12,.72);color:#cfd6df;border:1px solid #3a424c;backdrop-filter:blur(6px)}
   .body{padding:18px 20px 20px}
-  .body h2{font-family:"Cairo";font-size:1.12rem;font-weight:700;margin:0 0 4px}
+  .kicker{font-size:11.5px;letter-spacing:.06em;color:var(--brand);font-family:"Cairo";margin-bottom:6px;display:block}
+  .body h3{font-family:"Cairo";font-size:1.1rem;font-weight:700;margin:0 0 4px}
   .body p{color:var(--muted);font-size:14px;margin:0 0 12px}
   .go{font-family:"Cairo";font-size:13px;font-weight:700;color:var(--brand)}
-  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:#6f7885;font-size:12.5px}
-  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:#6f7885;font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:44px}.brandbar{margin-bottom:34px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <span class="eyebrow">Demo sites</span>
-    <h1>عيّنات مواقع جاهزة لنشاطك</h1>
-    <p class="lead">أربع عيّنات كاملة، كل واحدة بشكل مختلف يناسب نوع النشاط. المواقع دي نماذج للعرض — الأسماء والأرقام والبيانات فيها تجريبية.</p>
-  </header>
 
-  <div class="grid">
-    <a class="card" href="gym/">
-      <div class="thumb"><img src="gym/img/hero.jpg" alt="عيّنة موقع جيم ومكملات"></div>
-      <div class="body">
-        <h2>جيم ومكملات — جيم برو</h2>
-        <p>خدمات، باقات بأسعار، ركن مكملات، مدربين، صور، وحجز حصة تجريبية.</p>
-        <span class="go">افتح العيّنة ←</span>
+  <div class="hero">
+    <div class="brandbar">
+      <div class="who">
+        <span class="mark">أ</span>
+        <div>
+          <b>أحمد سعيد</b>
+          <span>تصميم وتطوير مواقع</span>
+        </div>
       </div>
-    </a>
-    <a class="card" href="dental/">
-      <div class="thumb"><img src="dental/img/hero.jpg" alt="عيّنة موقع عيادة أسنان"></div>
-      <div class="body">
-        <h2>عيادة أسنان — عيادة النور</h2>
-        <p>خدمات بأسعار، فريق الأطباء، أسئلة شائعة، وحجز موعد بيوصل على واتساب.</p>
-        <span class="go">افتح العيّنة ←</span>
+      <span class="avail"><i class="dot"></i> متاح لمشاريع جديدة</span>
+    </div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Portfolio</span>
+      <h1>مواقع عربية<br><em>بتشتغل من أول يوم</em></h1>
+      <p class="lead">بصمّم وأبني مواقع لنشاطات حقيقية: تصميم على مقاس النشاط، سرعة في التحميل، توافق كامل مع الموبايل، وطلب على واتساب جوه الصفحة. تحت شغل اتعمل فعلاً ومنشور على النت، وبعده عيّنات جاهزة توري شكل الشغل لأي نوع نشاط.</p>
+      <div class="facts">
+        <span>مواقع عربية RTL</span>
+        <span>سريعة وخفيفة</span>
+        <span>متوافقة مع الموبايل</span>
+        <span>نشر ومتابعة</span>
       </div>
-    </a>
-    <a class="card" href="market/">
-      <div class="thumb"><img src="market/img/hero.jpg" alt="عيّنة موقع سوبرماركت"></div>
-      <div class="body">
-        <h2>بقالة وسوبرماركت — سوق البركة</h2>
-        <p>أقسام بالصور، عروض أسبوعية، وتوصيل للمنازل مع طلب على واتساب.</p>
-        <span class="go">افتح العيّنة ←</span>
-      </div>
-    </a>
-    <a class="card" href="furniture/">
-      <div class="thumb"><img src="furniture/img/hero.jpg" alt="عيّنة موقع معرض أثاث"></div>
-      <div class="body">
-        <h2>معرض أثاث — معرض الدار</h2>
-        <p>أقسام، أعمال منفذة، مميزات المعرض، وزيارة بمعاينة في البيت.</p>
-        <span class="go">افتح العيّنة ←</span>
-      </div>
-    </a>
+    </div>
   </div>
 
+  <section id="work">
+    <div class="sec-head">
+      <span class="eyebrow">شغل منفّذ</span>
+      <h2>شغل اتعمل فعلاً</h2>
+      <p>مشاريع منشورة وبتشتغل دلوقتي، تقدر تفتحها وتتفرج عليها.</p>
+    </div>
+    <div class="grid3">
+      <a class="card" href="https://alqimma-eg.github.io/al-qimma/" target="_blank" rel="noopener">
+        <div class="thumb">
+          <img src="work/alqimma.jpg" alt="الصفحة الرئيسية لموقع شركة القمة لتصنيع الصابون والمنظفات" loading="lazy">
+          <span class="badge badge-real">شغل منفّذ</span>
+        </div>
+        <div class="body">
+          <span class="kicker">موقع تعريفي · تصنيع</span>
+          <h3>القمة لتصنيع الصابون والمنظفات</h3>
+          <p>موقع لمصنع صابون ومنظفات: منتجات، عن المصنع، تصنيع للغير، وصفحة تواصل.</p>
+          <span class="go">زيارة الموقع ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://raven-store.ravenstore.workers.dev" target="_blank" rel="noopener">
+        <div class="thumb">
+          <img src="work/raven-store.jpg" alt="صفحة المنتجات في متجر Raven Store للمكملات" loading="lazy">
+          <span class="badge badge-real">شغل منفّذ</span>
+        </div>
+        <div class="body">
+          <span class="kicker">متجر إلكتروني · مكملات</span>
+          <h3>Raven Store — متجر مكملات</h3>
+          <p>كتالوج منتجات بأقسام وأسعار، وتجهيز الطلب مباشرة على واتساب.</p>
+          <span class="go">زيارة الموقع ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://ahmedsaeed004.github.io/raven-gym/" target="_blank" rel="noopener">
+        <div class="thumb">
+          <img src="work/raven-gym.jpg" alt="الصفحة الرئيسية لموقع مركز رافين جيم" loading="lazy">
+          <span class="badge badge-real">شغل منفّذ</span>
+        </div>
+        <div class="body">
+          <span class="kicker">موقع جيم · باقات واشتراكات</span>
+          <h3>Raven Gym — مركز رافين جيم</h3>
+          <p>موقع المركز: باقات الأسعار، حاسبة BMI، تسجيل اشتراك، وتواصل.</p>
+          <span class="go">زيارة الموقع ←</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="samples">
+    <div class="sec-head">
+      <span class="eyebrow">نماذج</span>
+      <h2>عيّنات جاهزة لأي نشاط</h2>
+      <p>أربع عيّنات كاملة، كل واحدة بشكل مختلف يناسب نوع النشاط. دي نماذج للعرض — الأسماء والأرقام والبيانات فيها تجريبية.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="gym/">
+        <div class="thumb">
+          <img src="gym/img/hero.jpg" alt="عيّنة موقع جيم ومكملات" loading="lazy">
+          <span class="badge badge-demo">عيّنة تصميم</span>
+        </div>
+        <div class="body">
+          <span class="kicker">جيم ومكملات</span>
+          <h3>جيم برو</h3>
+          <p>خدمات، باقات بأسعار، ركن مكملات، مدربين، صور، وحجز حصة تجريبية.</p>
+          <span class="go">افتح العيّنة ←</span>
+        </div>
+      </a>
+      <a class="card" href="dental/">
+        <div class="thumb">
+          <img src="dental/img/hero.jpg" alt="عيّنة موقع عيادة أسنان" loading="lazy">
+          <span class="badge badge-demo">عيّنة تصميم</span>
+        </div>
+        <div class="body">
+          <span class="kicker">عيادة أسنان</span>
+          <h3>عيادة النور</h3>
+          <p>خدمات بأسعار، فريق الأطباء، أسئلة شائعة، وحجز موعد بيوصل على واتساب.</p>
+          <span class="go">افتح العيّنة ←</span>
+        </div>
+      </a>
+      <a class="card" href="market/">
+        <div class="thumb">
+          <img src="market/img/hero.jpg" alt="عيّنة موقع سوبرماركت" loading="lazy">
+          <span class="badge badge-demo">عيّنة تصميم</span>
+        </div>
+        <div class="body">
+          <span class="kicker">بقالة وسوبرماركت</span>
+          <h3>سوق البركة</h3>
+          <p>أقسام بالصور، عروض أسبوعية، وتوصيل للمنازل مع طلب على واتساب.</p>
+          <span class="go">افتح العيّنة ←</span>
+        </div>
+      </a>
+      <a class="card" href="furniture/">
+        <div class="thumb">
+          <img src="furniture/img/hero.jpg" alt="عيّنة موقع معرض أثاث" loading="lazy">
+          <span class="badge badge-demo">عيّنة تصميم</span>
+        </div>
+        <div class="body">
+          <span class="kicker">معرض أثاث</span>
+          <h3>معرض الدار</h3>
+          <p>أقسام، أعمال منفذة، مميزات المعرض، وزيارة بمعاينة في البيت.</p>
+          <span class="go">افتح العيّنة ←</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <footer>
-    كل المواقع عربية RTL، متوافقة مع الموبايل، وكل زر واتساب فيها على رقم تجريبي. © <span id="y"></span>
+    <span>© <span id="y"></span> أحمد سعيد — مواقع عربية، سريعة، ومتوافقة مع الموبايل.</span>
+    <span>العيّنات نماذج للعرض، وكل زر واتساب فيها على رقم تجريبي.</span>
   </footer>
 </div>
 <script>document.getElementById("y").textContent=new Date().getFullYear();</script>
