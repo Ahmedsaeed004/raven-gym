@@ -182,3 +182,5 @@ p{margin:0 0 1em}
   .head-cta .btn-line{display:none}
 }
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.wa-fab::before{animation:none}}
+
+.i-ic{width:1.05em;height:1.05em;vertical-align:-0.15em;margin-inline-end:5px;flex:0 0 auto}
