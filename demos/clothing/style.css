@@ -29,7 +29,7 @@ h1,h2,h3{font-family:"Cairo",system-ui,sans-serif;font-weight:900;margin:0;line-
 
 /* hero */
 .hero{display:grid;grid-template-columns:.86fr 1.14fr;align-items:stretch;border-bottom:1px solid var(--line)}
-.hero-copy{padding:76px 0 76px max(24px,calc((100vw - var(--wrap))/2));display:flex;flex-direction:column;justify-content:center}
+.hero-copy{padding:76px max(24px,calc((100vw - var(--wrap))/2)) 76px clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
 .hero-copy>*{max-width:520px}
 .tag{display:inline-block;font-family:"Cairo";font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--accent);margin-bottom:18px}
 h1{font-size:clamp(2.4rem,5.4vw,4rem);margin-bottom:20px}
