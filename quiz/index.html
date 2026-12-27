@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE445 — Quiz Practice</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e8eaee;--dim:#9aa3b2;--ok:#2ecc71;--bad:#e74c3c;--acc:#f0c060}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+header{padding:14px 14px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:15px;margin:0 0 8px}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;text-align:center;padding:9px 6px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--dim);cursor:pointer}
+.tab.on{border-color:var(--acc);color:var(--acc)}
+.sub{font-size:12px;color:var(--dim);margin-top:8px}
+.bar{height:5px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+main{padding:14px 14px 120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.qt{font-size:15px;font-weight:600;margin-bottom:10px}
+.opt{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14.5px;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.sel{border-color:var(--acc)}
+.opt.correct{border-color:var(--ok);background:rgba(46,204,113,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(231,76,60,.12)}
+.opt.disabled{cursor:default}
+footer{position:fixed;bottom:0;left:0;right:0;padding:12px 14px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:var(--acc);color:#1a1a1a}
+.score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;text-align:center}
+.score b{font-size:30px;display:block;margin:6px 0}
+.small{font-size:13px;color:var(--dim)}
+</style></head><body>
+<header><h1>CSE445 — Selected Topics in Information Security</h1>
+<div class="tabs"><div class="tab on" data-k="L5">Lecture 5 · Network Security</div><div class="tab" data-k="L6">Lecture 6 · IDS &amp; Mgmt</div></div>
+<div class="sub" id="sub"></div><div class="bar"><i id="prog"></i></div></header>
+<main id="main"></main>
+<footer><button id="btn">Submit</button></footer>
+<script>
+const DATA={"L5": [{"q": "Which security service ensures that data has not been altered during transmission?", "o": ["Integrity", "Availability", "Confidentiality", "Authentication"], "a": 0}, {"q": "In link encryption, where does decryption take place?", "o": ["Only at the final destination", "At each intermediate network node", "At the sender only", "Never"], "a": 1}, {"q": "Which encryption type uses a single shared key between both parties?", "o": ["Asymmetric encryption", "Hash function", "Symmetric encryption", "Digital signature"], "a": 2}, {"q": "Which protocol replaced insecure remote access tools such as Telnet?", "o": ["FTP", "HTTP", "SMTP", "SSH"], "a": 3}, {"q": "IPsec provides security at which OSI layer?", "o": ["Layer 3 (Network)", "Layer 2 (Data Link)", "Layer 5 (Session)", "Layer 7 (Application)"], "a": 0}, {"q": "Which technique routes traffic through multiple relays so no single relay knows source, destination and content?", "o": ["Packet filtering", "Onion routing", "Port scanning", "Load balancing"], "a": 1}, {"q": "A VPN creates between two endpoints:", "o": ["A dedicated physical line", "A shared public folder", "An encrypted tunnel over a shared network", "An unencrypted channel"], "a": 2}, {"q": "Which firewall type makes decisions based only on packet header information?", "o": ["Application proxy", "Stateful inspection firewall", "Guard", "Packet filtering gateway"], "a": 3}, {"q": "Which firewall interprets the application protocol and acts as an intermediary between sender and receiver?", "o": ["Application proxy", "Packet filtering gateway", "Circuit-level gateway", "Personal firewall"], "a": 0}, {"q": "A circuit-level gateway operates at which OSI layer?", "o": ["Layer 3", "Layer 5 (Session)", "Layer 7", "Layer 2"], "a": 1}, {"q": "Which reference monitor characteristic means that every controlled access must pass through it?", "o": ["Tamperproof", "Small and simple", "Always invoked", "Auditable"], "a": 2}, {"q": "The set of rules that determines which traffic a firewall allows or blocks is called:", "o": ["Access log", "Routing table", "Cipher suite", "Security policy"], "a": 3}, {"q": "One major limitation of a packet filtering gateway is that it:", "o": ["Cannot inspect the application data itself", "Cannot read packet headers", "Requires user identity", "Cannot block IP addresses"], "a": 0}, {"q": "Which firewall can enforce programmable conditions based on user identity, previous interactions and message content?", "o": ["Packet filter", "Guard", "Circuit-level gateway", "Personal firewall"], "a": 1}, {"q": "A personal firewall is designed to protect:", "o": ["An entire enterprise network", "A subnet only", "A single host", "A VPN tunnel"], "a": 2}, {"q": "Which attack aims to make a network service unavailable to legitimate users?", "o": ["Replay attack", "Masquerade attack", "Traffic analysis", "Denial-of-Service attack"], "a": 3}, {"q": "Which attack involves capturing a message and sending it again later?", "o": ["Replay attack", "Data modification attack", "Denial-of-Service attack", "IP address spoofing"], "a": 0}, {"q": "An attacker pretends to be an authorized user in order to access a server. This attack is called:", "o": ["Traffic analysis", "Masquerade attack", "Replay attack", "Denial-of-Service attack"], "a": 1}, {"q": "An IDS generates alarms for normal user activity. This represents:", "o": ["Correct detection", "False negative", "False positive", "Type II error"], "a": 2}, {"q": "Which database property ensures that a change to a data value is reflected for all users accessing that value?", "o": ["Data redundancy", "Physical integrity", "Data isolation", "Data consistency"], "a": 3}], "L6": [{"q": "Why is intrusion detection needed even when firewalls are deployed?", "o": ["Firewalls cannot prevent every attack, such as those from insiders or compromised accounts", "Firewalls are always misconfigured", "Firewalls cannot filter packets", "Firewalls only work on wireless networks"], "a": 0}, {"q": "An Intrusion Detection System (IDS) is best compared to:", "o": ["A locked door", "A smoke detector", "A firewall", "A router"], "a": 1}, {"q": "Signature-based IDS detects attacks by:", "o": ["Learning normal user behavior", "Encrypting traffic", "Matching activity against predefined signatures", "Blocking all unknown ports"], "a": 2}, {"q": "A major limitation of signature-based IDS is that it:", "o": ["Cannot read packet headers", "Requires no processing power", "Only works on encrypted traffic", "Cannot detect an attack whose signature is not available"], "a": 3}, {"q": "Anomaly-based IDS works by:", "o": ["Learning normal behavior and alerting when activity deviates from it", "Matching known attack patterns", "Decrypting all traffic", "Blocking known IP addresses"], "a": 0}, {"q": "Which IDS type uses an inference engine to classify activity as benign, suspicious or unknown?", "o": ["Signature-based IDS", "Anomaly-based IDS", "Stateful protocol analysis", "Packet filtering gateway"], "a": 1}, {"q": "Stateful protocol analysis is used because:", "o": ["It encrypts the traffic", "It replaces the firewall", "Some attacks consist of sequences of packets rather than a single packet", "It speeds up routing"], "a": 2}, {"q": "A SYN flood may be suspected when:", "o": ["The server reboots", "Traffic is encrypted", "A single ACK is delayed", "Many SYN requests receive responses but the expected ACK packets do not arrive"], "a": 3}, {"q": "A front-end IDS:", "o": ["Monitors traffic entering the network", "Monitors activity inside the protected network", "Runs on a single host only", "Cannot inspect packets"], "a": 0}, {"q": "One limitation of a front-end IDS is that it:", "o": ["Cannot inspect packets", "Cannot directly observe attacks originating inside the network", "Requires encryption", "Cannot raise alarms"], "a": 1}, {"q": "A Host-Based IDS (HIDS) monitors:", "o": ["A whole network segment", "Only the firewall logs", "One computer and its data", "Only encrypted traffic"], "a": 2}, {"q": "One limitation of a HIDS is that it:", "o": ["Cannot read system logs", "Requires a separate network device", "Cannot detect local file changes", "Can be disabled if the host is compromised"], "a": 3}, {"q": "A Network-Based IDS (NIDS) is usually:", "o": ["A separate network device monitoring a network or selected segments", "Installed on every host", "A software agent on one server", "Part of the operating system"], "a": 0}, {"q": "An Intrusion Prevention System (IPS) differs from an IDS because it:", "o": ["Only raises alarms", "Automatically responds to suspected attacks", "Cannot detect attacks", "Only logs traffic"], "a": 1}, {"q": "Which of the following is NOT one of the four general categories of response to an IDS alarm?", "o": ["Monitor", "Protect", "Encrypt", "Signal"], "a": 2}, {"q": "A false positive (Type I error) occurs when an IDS:", "o": ["Fails to raise an alarm for a real attack", "Blocks all traffic", "Detects a port scan correctly", "Raises an alarm for legitimate activity that is not an attack"], "a": 3}, {"q": "A false negative (Type II error) occurs when an IDS:", "o": ["Fails to raise an alarm for a real attack", "Raises an alarm for legitimate activity", "Blocks a legitimate user", "Restarts the network"], "a": 0}, {"q": "In stealth mode, the IDS monitoring interface is configured to:", "o": ["Transmit alerts on the monitored network", "Be input only and have no publicly routable address", "Encrypt all traffic", "Act as a router"], "a": 1}, {"q": "Capacity planning is used to:", "o": ["Block attacking IP addresses", "Encrypt network traffic", "Determine when network upgrades are needed", "Authenticate users"], "a": 2}, {"q": "Shunning blocks traffic from addresses identified as attack sources. Its main limitation is that:", "o": ["It cannot be implemented on routers", "It requires encryption", "It only works on wireless networks", "If the attacker spoofs a legitimate address, legitimate traffic may be blocked"], "a": 3}]}; const L=["A","B","C","D"];
+let key="L5", ans=[], done=false;
+const main=document.getElementById("main"),btn=document.getElementById("btn"),prog=document.getElementById("prog"),sub=document.getElementById("sub");
+function Q(){return DATA[key];}
+function reset(){ ans=new Array(Q().length).fill(null); done=false; render(); }
+function render(){
+  main.innerHTML="";
+  Q().forEach((item,i)=>{
+    const d=document.createElement("div"); d.className="q";
+    let h='<div class="qt">'+(i+1)+". "+item.q+"</div>";
+    item.o.forEach((o,j)=>{
+      let cls="opt";
+      if(ans[i]===j) cls+=" sel";
+      if(done){ cls+=" disabled"; if(j===item.a) cls+=" correct"; else if(ans[i]===j) cls+=" wrong"; }
+      h+='<label class="'+cls+'"><input type="radio" name="q'+i+'" '+(ans[i]===j?"checked":"")+' '+(done?"disabled":"")+' data-q="'+i+'" data-o="'+j+'"><b>'+L[j]+".</b> "+o+"</label>";
+    });
+    d.innerHTML=h; main.appendChild(d);
+  });
+  main.querySelectorAll("input").forEach(el=>el.addEventListener("change",e=>{ans[+e.target.dataset.q]=+e.target.dataset.o;render();upd();}));
+}
+function upd(){
+  const n=ans.filter(a=>a!==null).length;
+  prog.style.width=(n/Q().length*100)+"%";
+  sub.textContent=done?"Review below":("Answered "+n+" of "+Q().length);
+  btn.textContent=done?"Try again":"Submit";
+}
+btn.onclick=()=>{
+  if(done){ reset(); window.scrollTo(0,0); return; }
+  const un=ans.filter(a=>a===null).length;
+  if(un>0 && !confirm(un+" questions unanswered. Submit anyway?")) return;
+  done=true; let s=0; Q().forEach((it,i)=>{if(ans[i]===it.a)s++;});
+  render();
+  const pct=Math.round(s/Q().length*100);
+  const box=document.createElement("div"); box.className="score";
+  box.innerHTML="<div>Your score</div><b>"+s+" / "+Q().length+"</b><div class='small'>"+pct+"%</div>";
+  main.prepend(box); upd(); window.scrollTo(0,0);
+};
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on"); key=t.dataset.k; reset(); window.scrollTo(0,0);
+}));
+reset(); upd();
+</script></body></html>
