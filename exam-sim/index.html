@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5fa6">
+<title>محاكي امتحان CSE445 — منصة الاختبارات الإلكترونية</title>
+<style>
+:root{
+  --bg:#eef2f7;--card:#fff;--line:#d9e2ec;--txt:#16202c;--dim:#5f7186;
+  --pri:#0f5fa6;--pri-d:#0b4a82;--pri-l:#e8f1fa;
+  --ok:#178a55;--ok-l:#e7f6ee;--bad:#c0392b;--bad-l:#fdecea;--warn:#a9761b;
+  --r:14px;--sh:0 1px 2px rgba(16,32,48,.06),0 6px 20px rgba(16,32,48,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:15px;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;line-height:1.4}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit;font-size:inherit}
+.muted{color:var(--dim)}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px}
+
+/* top bar */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--pri),#1b7ec4);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-.5px;flex:0 0 auto}
+.b1{font-weight:800;font-size:15px}
+.b2{font-size:11.5px;color:var(--dim);margin-top:-3px}
+.course{font-size:12.5px;color:var(--dim);text-align:left;direction:ltr;font-weight:600}
+@media(max-width:620px){.course{display:none}}
+
+/* screens */
+.scr{display:none;padding:18px 0 40px}
+.scr.on{display:block}
+
+/* hero */
+.hero{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:14px}
+.kicker{display:inline-block;font-size:11.5px;font-weight:800;color:var(--pri);background:var(--pri-l);border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.hero h1{font-size:20px;margin-bottom:6px}
+.hero .sub{color:var(--dim);font-size:13.5px;margin:0}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.facts div{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:9px 4px;text-align:center}
+.facts b{display:block;font-size:19px;color:var(--pri);font-variant-numeric:tabular-nums}
+.facts span{font-size:11px;color:var(--dim);display:block;line-height:1.3}
+@media(max-width:560px){.facts{grid-template-columns:repeat(3,1fr)}.facts div:nth-child(n+4){grid-column:span 1}}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:10px}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{position:relative;padding-right:26px;margin-bottom:9px;font-size:13.5px;color:#243244}
+.rules li:before{content:"";position:absolute;right:6px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--pri)}
+.rules li.warn:before{background:var(--bad)}
+.durrow{display:flex;align-items:center;gap:10px;margin:16px 0 14px;padding:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:11px}
+.durrow label{font-size:13.5px;font-weight:700;flex:1}
+.durrow input{width:82px;padding:9px 10px;border:1px solid #c8d4e2;border-radius:9px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:11px;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .06s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--pri);color:#fff;box-shadow:0 2px 0 var(--pri-d)}
+.btn.primary:hover{background:#1369b4}
+.btn.ok{background:var(--ok);color:#fff;box-shadow:0 2px 0 #0f6b41}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.ghost{background:#fff;border-color:#c8d4e2;color:#26374a}
+.btn.ghost:hover{background:#f3f7fb}
+.btn.lg{width:100%;padding:14px 18px;font-size:15.5px}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:9px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:9px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* exam top strip */
+.examtop{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;box-shadow:0 2px 8px rgba(16,32,48,.04)}
+.examtop .in{max-width:920px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;background:#0f2740;color:#fff;padding:5px 12px;border-radius:10px;letter-spacing:.5px;min-width:82px;text-align:center}
+.timer.low{background:var(--bad);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.examtop .mid{flex:1;min-width:0}
+.qcount{font-size:12.5px;font-weight:800;color:#2b3d52;margin-bottom:5px;display:flex;justify-content:space-between;gap:8px}
+.qcount span{color:var(--dim);font-weight:600}
+.pbar{height:7px;background:#e3eaf2;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),#2b93d8);border-radius:99px;transition:width .25s}
+
+/* question card */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{font-size:12.5px;font-weight:800;color:#fff;background:#22364d;border-radius:99px;padding:4px 11px;font-variant-numeric:tabular-nums}
+.tag{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--pri-l);color:var(--pri)}
+.tag.essay{background:#fdf3e3;color:var(--warn)}
+.pts{font-size:11.5px;color:var(--dim);margin-right:auto;font-weight:700}
+.qtext{font-size:16px;font-weight:600;line-height:1.85;margin:2px 0 16px;color:#101d2b}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:right;padding:13px 14px;border:1.5px solid #dbe4ee;border-radius:12px;background:#fff;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#9dbcd8;background:#f8fbfe}
+.opt .lbl{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1.5px solid #b9c9da;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#5b7186;background:#f6f9fc}
+.opt .otxt{flex:1;font-size:14.5px;line-height:1.6;text-align:start;padding-top:1px}
+.opt.sel{border-color:var(--pri);background:var(--pri-l)}
+.opt.sel .lbl{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.right .lbl{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.opt.wrong .lbl{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt .mark{font-weight:800;font-size:15px;padding-top:2px}
+
+/* essay editor */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px;border:1px solid #dbe4ee;border-bottom:0;border-radius:11px 11px 0 0;background:#f7f9fc}
+.toolbar button{width:34px;height:32px;border-radius:8px;border:1px solid #dbe4ee;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;color:#2b3d52}
+.toolbar button:hover{background:var(--pri-l);border-color:#9dbcd8}
+.toolbar button.wide{width:auto;padding:0 10px;font-size:12px}
+.toolbar .sep{width:1px;height:22px;background:#dbe4ee;margin:0 3px}
+.toolbar .sp{width:1px;height:22px;background:#dbe4ee;margin:0 3px;margin-inline-start:auto}
+.toolbar input{flex:1;min-width:110px;padding:7px 10px;border:1px solid #dbe4ee;border-radius:8px;font-size:13px}
+.toolbar .save{background:var(--ok);border-color:var(--ok);color:#fff;width:auto;padding:0 13px;font-size:12.5px}
+.editor{min-height:230px;border:1px solid #dbe4ee;border-radius:0 0 11px 11px;padding:14px;font-size:15px;line-height:1.9;background:#fff;outline:none;overflow-wrap:break-word;text-align:start}
+.editor:focus{border-color:#9dbcd8;box-shadow:0 0 0 3px rgba(15,95,166,.09)}
+.editor:empty:before{content:attr(data-ph);color:#9aa8b8;display:block;direction:rtl;text-align:right}
+.editor mark.hit{background:#ffe680;padding:0}
+.editor mark.hit.cur{background:#ffb300;outline:2px solid #e08a00}
+.savebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+.savebar .st.ok{color:var(--ok);font-weight:800}
+.findinfo{font-weight:700}
+
+/* bottom nav */
+.navbar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:16;display:flex;gap:9px;justify-content:space-between;box-shadow:0 -3px 14px rgba(16,32,48,.06)}
+.navbar .btn{flex:1}
+body.exam .scr{padding-bottom:92px}
+
+/* review grid */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:14px 0}
+.rgrid button{aspect-ratio:1;border-radius:10px;border:1.5px solid #dbe4ee;background:#fff;font-weight:800;font-size:14px;color:#3c4f66;font-variant-numeric:tabular-nums}
+.rgrid button.done{background:var(--pri);border-color:var(--pri);color:#fff}
+.rgrid button.cur{box-shadow:0 0 0 3px rgba(15,95,166,.25)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,32,.55);display:none;place-items:center;z-index:40;padding:16px}
+.modal.on{display:grid}
+.mbox{background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox h3{font-size:16px;margin-bottom:8px}
+.mbox p{font-size:13.5px;color:#33465c;margin:0 0 16px}
+
+/* lock screen */
+body.locked .topbar{display:none}
+#scr-lock{padding:0}
+.lockwrap{min-height:100vh;min-height:100dvh;background:linear-gradient(160deg,#b3251b,#7d1710);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.lockbox{max-width:520px;width:100%;text-align:center}
+.lockicon{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;margin:0 auto 18px;font-size:34px}
+.lockbox h1{font-size:26px;margin-bottom:8px}
+.lockbox .lead{font-size:15.5px;font-weight:700;opacity:.95;margin:0 0 18px}
+.lockmeta{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:14px;text-align:right;font-size:13px;margin-bottom:18px}
+.lockmeta div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.lockmeta div:last-child{border:0}
+.lockmeta b{font-weight:800}
+.lockbox .btn{background:#fff;color:#8e1c13;font-weight:800}
+.lockbox .note{font-size:12px;opacity:.85;margin-top:14px;line-height:1.7}
+
+/* result */
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:conic-gradient(var(--ok) var(--p,0%),#e3eaf2 0);position:relative}
+.ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.ring .val{position:relative;z-index:1;text-align:center;line-height:1.15}
+.ring .val b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.ring .val span{font-size:10px;color:var(--dim);white-space:nowrap;display:block;margin-top:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;background:#f1f5fa;color:#3c4f66;border:1px solid var(--line)}
+.chip.g{background:var(--ok-l);color:var(--ok);border-color:#bfe6d1}
+.chip.r{background:var(--bad-l);color:var(--bad);border-color:#f3c9c4}
+.revitem{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:11px;background:#fff}
+.revitem.bad{border-color:#f0c8c2;background:#fffafa}
+.revitem.good{border-color:#c6e6d5;background:#fbfffc}
+.revhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.revhead .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:#eef3f9;color:#3c4f66;flex:0 0 auto}
+.revhead .n.g{background:var(--ok);color:#fff}
+.revhead .n.r{background:var(--bad);color:#fff}
+.revhead .st{margin-inline-start:auto;font-size:11.5px;font-weight:800}
+.revhead .st.g{color:var(--ok)}.revhead .st.r{color:var(--bad)}
+.revq{font-size:14.5px;font-weight:600;margin-bottom:10px;line-height:1.75}
+.why{background:#f7f9fc;border:1px solid var(--line);border-right:3px solid var(--pri);border-radius:9px;padding:10px 12px;font-size:13px;color:#33465c;margin-top:9px}
+.why b{color:var(--pri)}
+.ansline{font-size:13px;margin:3px 0}
+.ansline b{font-weight:800}
+.ansline .g{color:var(--ok)}.ansline .r{color:var(--bad)}
+.essaybox{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fcfdff;font-size:14px;line-height:1.85;min-height:44px;overflow-wrap:break-word;text-align:start}
+details.model{margin-top:9px;border:1px solid #cfe0f0;border-radius:10px;background:#f6fafe;padding:9px 12px}
+details.model summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--pri)}
+details.model div{font-size:13px;line-height:1.85;margin-top:8px;color:#2c3d50}
+.selfgrade{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
+.selfgrade button{width:32px;height:32px;border-radius:8px;border:1.5px solid #dbe4ee;background:#fff;font-weight:800;font-size:13px}
+.selfgrade button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(max-width:560px){
+  .toolbar .sp{display:none}
+  .facts{display:flex;flex-wrap:wrap}.facts div{flex:1 1 28%}
+  .qtext{font-size:15px}.opt{padding:12px}.opt .otxt{font-size:14px}
+  .hero h1{font-size:17.5px}.timer{font-size:16px;min-width:74px}
+  .lockbox h1{font-size:22px}
+}
+@media print{.topbar,.navbar,.examtop{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">ان</div>
+      <div>
+        <div class="b1">منصة الاختبارات الإلكترونية</div>
+        <div class="b2">محاكي تدريبي — مش المنصة الرسمية</div>
+      </div>
+    </div>
+    <div class="course">CSE445 — Selected Topics in Information Security</div>
+  </div>
+</header>
+
+<!-- ============ START ============ -->
+<section id="scr-start" class="scr on">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">اختبار نهاية الفصل</div>
+      <h1>CSE445 — الموضوعات المختارة في أمن المعلومات</h1>
+      <p class="sub">د. نهال صقر · محاضرات ٥–١٠ · محاكي للامتحان الإلكتروني بنفس ترتيب الشاشات وسلوك الخروج من الصفحة.</p>
+      <div class="facts">
+        <div><b>٣٢</b><span>سؤال</span></div>
+        <div><b>٣٠</b><span>اختيار من متعدد</span></div>
+        <div><b>٢</b><span>مقالي</span></div>
+        <div><b>١٦٠</b><span>الدرجة الكلية</span></div>
+        <div><b id="factDur">٦٠</b><span>دقيقة</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>قبل ما تبدأ</h2>
+      <ul class="rules">
+        <li>الأسئلة بتتسحب عشوائيًا في كل محاولة من بنك ٢٠٠ سؤال اختيار من متعدد و٢٢ سؤال مقالي.</li>
+        <li class="warn">الامتحان بيفتح على وضع الشاشة الكاملة. لو خرجت منها (Esc) أو غيّرت التاب أو النافذة، الامتحان بيتقفل فورًا ومش هينفع تكمّل.</li>
+        <li>الوقت بيعد تنازلي في الأعلى، ولما يخلص بيتسلّم تلقائيًا.</li>
+        <li>إجابات المقالي ليها شريط أدوات (عريض/مائل/تحته خط، حجم الخط، بحث داخل النص) وزرار «حفظ» بيحفظ في المتصفح.</li>
+        <li>بعد التسليم تشوف درجة الاختيار من متعدد، وتصحيح كل سؤال بالسبب، وإجاباتك المقالية تراجعها بنفسك.</li>
+      </ul>
+      <div class="durrow">
+        <label for="dur">مدة الامتحان (بالدقائق)</label>
+        <input id="dur" type="number" min="1" max="180" value="60" inputmode="numeric">
+      </div>
+      <button class="btn primary lg" id="btnStart">ابدأ الامتحان</button>
+      <div class="hint" id="fsNote">بالضغط على «ابدأ الامتحان» هتدخل الشاشة الكاملة فورًا، والعداد يبدأ.</div>
+    </div>
+
+    <div class="card" id="lastCard" hidden>
+      <h2>آخر محاولة</h2>
+      <div id="lastBody"></div>
+    </div>
+
+    <div class="card" id="histCard" hidden>
+      <h2>سجل المحاولات</h2>
+      <div id="histBody" style="font-size:13px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="scr-exam" class="scr">
+  <div class="examtop">
+    <div class="in">
+      <div class="timer" id="timer">٦٠:٠٠</div>
+      <div class="mid">
+        <div class="qcount"><span id="qcount">سؤال ١ من ٣٢</span><span id="answered">٠ إجابة</span></div>
+        <div class="pbar"><i id="prog"></i></div>
+      </div>
+      <button class="btn ghost sm" id="btnReview">مراجعة</button>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:14px">
+    <div id="qhost"></div>
+  </div>
+  <div class="navbar" id="navbar">
+    <button class="btn ghost" id="btnPrev">السابق</button>
+    <button class="btn primary" id="btnNext">التالي</button>
+    <button class="btn ok" id="btnSubmit">تسليم</button>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="scr-review" class="scr">
+  <div class="wrap">
+    <div class="card">
+      <h2>مراجعة قبل التسليم</h2>
+      <p class="muted" id="revSum" style="font-size:13.5px;margin:0 0 4px"></p>
+      <div class="legend">
+        <span><i style="background:#0f5fa6"></i>تمت الإجابة</span>
+        <span><i style="background:#fff;border:1.5px solid #dbe4ee"></i>بدون إجابة</span>
+      </div>
+      <div class="rgrid" id="revGrid"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn ghost" id="btnBackExam">رجوع للأسئلة</button>
+        <button class="btn ok" id="btnConfirmSubmit" style="flex:1">تسليم الامتحان</button>
+      </div>
+      <div class="hint" style="text-align:right">الوقت لسه بيعد — التسليم بينهي المحاولة نهائيًا.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCK ============ -->
+<section id="scr-lock" class="scr">
+  <div class="lockwrap">
+    <div class="lockbox">
+      <div class="lockicon">🔒</div>
+      <h1>الامتحان اتقفل</h1>
+      <p class="lead">خرجت من صفحة الامتحان</p>
+      <div class="lockmeta" id="lockMeta"></div>
+      <button class="btn lg" id="btnNewFromLock">ابدأ محاولة جديدة</button>
+      <div class="note">المحاولة دي اتسجلت كخروج من صفحة الامتحان ومينفعش تكمّل. في الامتحان الحقيقي الخروج من الصفحة بيتسجل غش.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="scr-result" class="scr">
+  <div class="wrap">
+    <div class="card">
+      <div class="score">
+        <div class="ring" id="ring"><div class="val"><b id="ringNum">٠</b><span>من ١٥٠</span></div></div>
+        <div style="flex:1;min-width:200px">
+          <h2 style="margin-bottom:4px" id="resTitle">نتيجة الاختيار من متعدد</h2>
+          <div class="muted" id="resSub" style="font-size:13px"></div>
+          <div class="chips" id="resChips"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn primary" id="btnNewExam">محاولة جديدة</button>
+        <button class="btn ghost" id="btnToggleFilter">اعرض الأخطاء فقط</button>
+      </div>
+    </div>
+    <div id="essayResults"></div>
+    <div class="card">
+      <h2>تصحيح الاختيار من متعدد</h2>
+      <div id="mcqResults"></div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3 id="mTitle">تسليم الامتحان؟</h3>
+    <p id="mBody"></p>
+    <div class="row">
+      <button class="btn ghost" id="mCancel" style="flex:1">رجوع</button>
+      <button class="btn ok" id="mOk" style="flex:1">تسليم</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="bank">{"lectures":[{"lecture":5,"title":"Network Security — Cryptography & Firewalls","mcq":[{"q":"Which security service ensures that data has not been altered during transmission?","o":["Integrity","Availability","Confidentiality","Authentication"],"a":0,"why":"Integrity means the data has not been changed in transit; confidentiality hides it, availability keeps it reachable, authentication proves identity."},{"q":"In link encryption, where does decryption take place?","o":["Only at the final destination","At each intermediate network node","At the sender only","Never"],"a":1,"why":"Link encryption is decrypted at every intermediate node, which is exactly why plaintext is exposed there."},{"q":"Which encryption type uses a single shared key between both parties?","o":["Asymmetric encryption","Hash function","Symmetric encryption","Digital signature"],"a":2,"why":"Symmetric encryption uses one shared key, which makes it fast enough for bulk data."},{"q":"Which protocol replaced insecure remote access tools such as Telnet?","o":["FTP","HTTP","SMTP","SSH"],"a":3,"why":"SSH provides authenticated, encrypted remote access and replaced insecure Telnet."},{"q":"IPsec provides security at which OSI layer?","o":["Layer 3 (Network)","Layer 2 (Data Link)","Layer 5 (Session)","Layer 7 (Application)"],"a":0,"why":"IPsec protects IP traffic at the network layer, layer 3."},{"q":"Which technique routes traffic through multiple relays so no single relay knows source, destination and content?","o":["Packet filtering","Onion routing","Port scanning","Load balancing"],"a":1,"why":"Onion routing routes traffic through multiple relays, each removing one layer and knowing only the next hop."},{"q":"A VPN creates between two endpoints:","o":["A dedicated physical line","A shared public folder","An encrypted tunnel over a shared network","An unencrypted channel"],"a":2,"why":"A VPN creates an encrypted tunnel over a shared network, simulating a private line."},{"q":"Which firewall type makes decisions based only on packet header information?","o":["Application proxy","Stateful inspection firewall","Guard","Packet filtering gateway"],"a":3,"why":"Packet filters decide on header fields only: addresses, ports, protocol and packet size."},{"q":"Which firewall interprets the application protocol and acts as an intermediary between sender and receiver?","o":["Application proxy","Packet filtering gateway","Circuit-level gateway","Personal firewall"],"a":0,"why":"An application proxy interprets the application protocol and acts as an intermediary between sender and receiver."},{"q":"A circuit-level gateway operates at which OSI layer?","o":["Layer 3","Layer 5 (Session)","Layer 7","Layer 2"],"a":1,"why":"A circuit-level gateway works at the session layer, layer 5, where it establishes and verifies the circuit."},{"q":"Which reference monitor characteristic means that every controlled access must pass through it?","o":["Tamperproof","Small and simple","Always invoked","Auditable"],"a":2,"why":"Always invoked means every access that needs control must pass through the monitor."},{"q":"The set of rules that determines which traffic a firewall allows or blocks is called:","o":["Access log","Routing table","Cipher suite","Security policy"],"a":3,"why":"The security policy is the set of rules that decides which traffic is allowed or blocked."},{"q":"One major limitation of a packet filtering gateway is that it:","o":["Cannot inspect the application data itself","Cannot read packet headers","Requires user identity","Cannot block IP addresses"],"a":0,"why":"Packet filters cannot inspect the actual application data, only the headers."},{"q":"Which firewall can enforce programmable conditions based on user identity, previous interactions and message content?","o":["Packet filter","Guard","Circuit-level gateway","Personal firewall"],"a":1,"why":"A guard can enforce programmable conditions using user identity, previous interactions and message content."},{"q":"A personal firewall is designed to protect:","o":["An entire enterprise network","A subnet only","A single host","A VPN tunnel"],"a":2,"why":"A personal firewall runs on a single host and protects only that host."},{"q":"Which attack aims to make a network service unavailable to legitimate users?","o":["Replay attack","Masquerade attack","Traffic analysis","Denial-of-Service attack"],"a":3,"why":"A denial-of-service attack aims to make a service unavailable to legitimate users."},{"q":"Which attack involves capturing a message and sending it again later?","o":["Replay attack","Data modification attack","Denial-of-Service attack","IP address spoofing"],"a":0,"why":"A replay attack captures a message and sends it again later."},{"q":"An attacker pretends to be an authorized user in order to access a server. This attack is called:","o":["Traffic analysis","Masquerade attack","Replay attack","Denial-of-Service attack"],"a":1,"why":"A masquerade attack is pretending to be an authorized user to gain access."},{"q":"An IDS generates alarms for normal user activity. This represents:","o":["Correct detection","False negative","False positive","Type II error"],"a":2,"why":"Alerting on legitimate activity is a false positive (Type I error); a false negative misses a real attack."},{"q":"Which database property ensures that a change to a data value is reflected for all users accessing that value?","o":["Data redundancy","Physical integrity","Data isolation","Data consistency"],"a":3,"why":"Data consistency ensures any change to a value is reflected for all users accessing that value."}],"essay":[{"q":"Compare link encryption and end-to-end encryption. In your answer state the OSI layer each works at, where decryption happens, what remains visible to intermediate nodes, and one situation where each is the better choice.","model":"Link encryption runs at the physical or data link layer (layers 1–2). Data are encrypted between adjacent nodes and decrypted at every intermediate node, so each link is protected but the plaintext is exposed inside intermediate nodes; headers must be readable for routing. It is fast, invisible to the user, and best for protecting vulnerable communication lines. End-to-end encryption runs at the application layer (layer 7) or above: the content stays encrypted from sender to final recipient, and routers forward it without reading the payload, but headers and routing information stay visible. It is best for protecting sensitive data between communicating applications over untrusted intermediate networks. In practice the two are combined: link encryption protects the path hop by hop, while end-to-end protects the message itself."}]},{"lecture":6,"title":"Intrusion Detection & Network Management","mcq":[{"q":"Why is intrusion detection needed even when firewalls are deployed?","o":["Firewalls cannot prevent every attack, such as those from insiders or compromised accounts","Firewalls are always misconfigured","Firewalls cannot filter packets","Firewalls only work on wireless networks"],"a":0,"why":"Firewalls block but cannot prevent every attack (insiders, compromised accounts, bypasses), so detection is needed for what gets through."},{"q":"An Intrusion Detection System (IDS) is best compared to:","o":["A locked door","A smoke detector","A firewall","A router"],"a":1,"why":"An IDS detects warning signs and raises an alarm, like a smoke detector."},{"q":"Signature-based IDS detects attacks by:","o":["Learning normal user behavior","Encrypting traffic","Matching activity against predefined signatures","Blocking all unknown ports"],"a":2,"why":"Signature-based IDS matches activity against predefined signatures of known attacks."},{"q":"A major limitation of signature-based IDS is that it:","o":["Cannot read packet headers","Requires no processing power","Only works on encrypted traffic","Cannot detect an attack whose signature is not available"],"a":3,"why":"Without a stored signature, a signature-based IDS cannot recognize the attack."},{"q":"Anomaly-based IDS works by:","o":["Learning normal behavior and alerting when activity deviates from it","Matching known attack patterns","Decrypting all traffic","Blocking known IP addresses"],"a":0,"why":"Anomaly-based IDS models normal behavior and alerts when activity deviates from it."},{"q":"Which IDS type uses an inference engine to classify activity as benign, suspicious or unknown?","o":["Signature-based IDS","Anomaly-based IDS","Stateful protocol analysis","Packet filtering gateway"],"a":1,"why":"Anomaly-based detection uses an inference engine to classify activity as benign, suspicious or unknown."},{"q":"Stateful protocol analysis is used because:","o":["It encrypts the traffic","It replaces the firewall","Some attacks consist of sequences of packets rather than a single packet","It speeds up routing"],"a":2,"why":"Stateful protocol analysis exists because some attacks are sequences of packets, not one packet."},{"q":"A SYN flood may be suspected when:","o":["The server reboots","Traffic is encrypted","A single ACK is delayed","Many SYN requests receive responses but the expected ACK packets do not arrive"],"a":3,"why":"A SYN flood shows many SYNs answered but the expected ACKs never arrive."},{"q":"A front-end IDS:","o":["Monitors traffic entering the network","Monitors activity inside the protected network","Runs on a single host only","Cannot inspect packets"],"a":0,"why":"A front-end IDS monitors traffic entering the network, before it reaches internal hosts."},{"q":"One limitation of a front-end IDS is that it:","o":["Cannot inspect packets","Cannot directly observe attacks originating inside the network","Requires encryption","Cannot raise alarms"],"a":1,"why":"Being outside, it cannot observe attacks that originate inside the network."},{"q":"A Host-Based IDS (HIDS) monitors:","o":["A whole network segment","Only the firewall logs","One computer and its data","Only encrypted traffic"],"a":2,"why":"A HIDS runs on one host and monitors that computer and its data."},{"q":"One limitation of a HIDS is that it:","o":["Cannot read system logs","Requires a separate network device","Cannot detect local file changes","Can be disabled if the host is compromised"],"a":3,"why":"A compromised host can disable its own HIDS, which is its main limitation."},{"q":"A Network-Based IDS (NIDS) is usually:","o":["A separate network device monitoring a network or selected segments","Installed on every host","A software agent on one server","Part of the operating system"],"a":0,"why":"A NIDS is usually a separate device monitoring a network or selected segments."},{"q":"An Intrusion Prevention System (IPS) differs from an IDS because it:","o":["Only raises alarms","Automatically responds to suspected attacks","Cannot detect attacks","Only logs traffic"],"a":1,"why":"An IPS automatically responds to suspected attacks (blocking, terminating sessions), not just alerting."},{"q":"Which of the following is NOT one of the four general categories of response to an IDS alarm?","o":["Monitor","Protect","Encrypt","Signal"],"a":2,"why":"Encrypt is not one of the four response categories; they are monitor, protect, signal and call a human."},{"q":"A false positive (Type I error) occurs when an IDS:","o":["Fails to raise an alarm for a real attack","Blocks all traffic","Detects a port scan correctly","Raises an alarm for legitimate activity that is not an attack"],"a":3,"why":"A false positive raises an alarm for legitimate activity that is not an attack."},{"q":"A false negative (Type II error) occurs when an IDS:","o":["Fails to raise an alarm for a real attack","Raises an alarm for legitimate activity","Blocks a legitimate user","Restarts the network"],"a":0,"why":"A false negative fails to raise an alarm for a real attack."},{"q":"In stealth mode, the IDS monitoring interface is configured to:","o":["Transmit alerts on the monitored network","Be input only and have no publicly routable address","Encrypt all traffic","Act as a router"],"a":1,"why":"In stealth mode the monitoring interface is input only and has no publicly routable address."},{"q":"Capacity planning is used to:","o":["Block attacking IP addresses","Encrypt network traffic","Determine when network upgrades are needed","Authenticate users"],"a":2,"why":"Capacity planning monitors traffic and performance to decide when upgrades are needed."},{"q":"Shunning blocks traffic from addresses identified as attack sources. Its main limitation is that:","o":["It cannot be implemented on routers","It requires encryption","It only works on wireless networks","If the attacker spoofs a legitimate address, legitimate traffic may be blocked"],"a":3,"why":"If the attacker spoofs a legitimate address, shunning it can block legitimate traffic."}],"essay":[{"q":"Firewalls are preventive controls, yet organisations still deploy IDS and IPS. Explain why prevention alone is insufficient, how an IDS differs from an IPS, and why both false positives and false negatives matter to a security team.","model":"Firewalls and access controls block unauthorised activity but cannot prevent every attack: insiders, compromised accounts and attackers who bypass controls get through, and many incidents come from honest mistakes rather than malice. Detection complements prevention by identifying suspicious activity while it is happening. An IDS monitors activity, collects data from sensors, analyses it and raises alarms; it detects and alerts. An IPS extends this by responding automatically: terminating sessions, rejecting traffic, restricting access or blocking files and programs. Both matter because an alarm is useful only if it is acted on. A false positive (Type I error) raises an alarm for legitimate activity; too many of them erode trust and analysts start ignoring alerts. A false negative (Type II error) misses a real attack, so the incident goes unnoticed. Administrators tune sensitivity to balance the two, and responses fall into four categories: monitor, protect, signal, and call a human."}]},{"lecture":7,"mcq":[{"q":"According to the lecture, why does a browser face several security risks?","o":["It connects only to the single server shown in the address bar.","It interacts with multiple websites, executes external code, and often operates with the user's privileges.","It stores all user files locally and encrypts them with a single shared key.","It runs in an isolated sandbox that blocks all external content."],"a":1,"why":"The lecture states exactly these three reasons for the browser's exposure to risk."},{"q":"What does the security issue of 'multiple connections' mean for a browser?","o":["A browser may open more than one window for the same website.","A browser reuses one TCP connection for every request it makes.","A browser keeps several user sessions open at the same time.","A browser may connect to several websites and servers, not just the address displayed in the address bar."],"a":3,"why":"Multiple connections means the browser talks to more servers than the one the user sees."},{"q":"What is meant by 'invisible data transfers' as a browser security issue?","o":["The browser may send and receive information in the background without the user's awareness or explicit approval.","Data is hidden inside images that the page displays.","Data transfers are encrypted, so the user cannot read what is sent.","Downloads continue in the background after the browser is closed."],"a":0,"why":"The slide defines invisible transfers as background exchanges the user neither sees nor approves."},{"q":"Why is 'user-level privileges' a browser security issue?","o":["The browser runs with lower privileges than the user, so local files are safe.","The browser always runs with administrator or root privileges.","The browser's privileges are set by the website that is being visited.","The browser generally operates with the same access privileges as the user, so local files and resources may be exposed."],"a":3,"why":"The slide says browsers run with the user's privileges, which exposes local files and resources."},{"q":"A man-in-the-browser attack is best described as:","o":["a hardware device attached to the keyboard cable that records keystrokes.","a fake wireless access point that intercepts traffic before it reaches the browser.","an attacker who positions himself between the web server and the database.","malicious code that has infected the browser and can read, copy, and redistribute anything the user enters."],"a":3,"why":"The lecture defines it as malicious code inside the browser that reads and redistributes user input."},{"q":"Why does SSL encryption fail to protect data against a man-in-the-browser attack?","o":["SSL keys are kept in cookies, which the malicious code can read.","SSL encrypts only the server's response, never the user's request.","Encryption is applied inside the browser, so the data are vulnerable before they are encrypted.","SSL does not protect a page against redirection to another page."],"a":2,"why":"The slide notes data are exposed before the browser applies SSL encryption."},{"q":"What is the main threat of a man-in-the-browser attack?","o":["The attacker makes the browser crash so the user loses unsaved work.","The attacker changes the browser's homepage to advertise products.","The attacker intercepts and reuses the user's credentials to reach financial accounts and other sensitive data.","The attacker uses the browser's cache to hide copies of visited pages."],"a":2,"why":"The stated threat is interception and reuse of credentials for financial and sensitive accounts."},{"q":"A keystroke logger is defined as:","o":["software that records only the passwords typed into web forms.","hardware or software that records all keystrokes entered, then keeps them or sends them to the attacker over a network.","a device that records the screen and the mouse movements of the user.","a program that logs every file the user opens on the computer."],"a":1,"why":"The definition covers all keystrokes, retained locally or transmitted to the attacker."},{"q":"What does installing a hardware keystroke logger require?","o":["Physical access to plug the small device into a USB port and to retrieve it later.","Remote access through a browser extension installed on the victim's machine.","Administrator rights on the operating system to load a driver at boot time.","A wireless keyboard, since the device captures the radio signal instead."],"a":0,"why":"A hardware logger is a small object plugged into a USB port, so physical access is required."},{"q":"In software form, a keystroke logger is:","o":["a diagnostic tool that records keystrokes only for error reporting.","a browser plug-in that records form data only on secure HTTPS pages.","a keyboard driver that stores keystrokes for the warranty period.","a program installed like any other malicious code that captures passwords, login identities, and all other data typed on the keyboard."],"a":3,"why":"The slide describes the software logger as malicious code capturing passwords, identities, and all typed data."},{"q":"A page-in-the-middle attack works by:","o":["replacing the server's content with a message that the site was hacked.","inserting script code into a page that other users will later view.","copying the images of a site and building a look-alike site on another domain.","redirecting the user to another page, for example when the user clicks 'login' the attack sends him to the attacker's page that captures his credentials."],"a":3,"why":"The lecture's example is a redirect at the login click to a page that captures credentials."},{"q":"In a program download substitution attack, the attacker:","o":["presents a desirable, seemingly useful program, and downloads and installs malicious code instead of it or in addition to it.","slows the download so that the user cancels the installation.","replaces the update server's certificate with a forged one.","renames the downloaded file so that it cannot be executed."],"a":0,"why":"The slide says the attacker offers a desirable program and adds or substitutes malicious code."},{"q":"Which statement about program download substitution is emphasised in the lecture?","o":["A user who agrees to install a program has no way to know what that program will actually do.","The vendor name shown in the installer window guarantees safety.","Installers always list every component that they add to the system.","The user can detect the malicious part by comparing the file size."],"a":0,"why":"The lecture stresses that the user cannot know the real behaviour of the program."},{"q":"A user-in-the-middle attack is one in which:","o":["a human is tricked into typing a password into a fake login page.","a stolen session cookie is replayed to the server by the attacker.","a human is put between two automated processes so that the human unwittingly helps spammers register automatically for free email accounts.","a human is redirected to a malicious page after clicking a link."],"a":2,"why":"The definition places a human between automated processes to help spammers register accounts."},{"q":"What is the purpose of a CAPTCHA?","o":["It is a puzzle that only a machine can solve quickly, so it filters out human users.","It is a one-time password that the server sends to the user's phone.","It is a puzzle that supposedly only a human can solve, so a server can distinguish a human request from an automated program repeating the same request.","It is a hidden image used by advertisers to count visitors to a page."],"a":2,"why":"The slide defines CAPTCHA as a human-only puzzle that separates humans from automated requests."},{"q":"What is the central failure behind in-the-middle attacks?","o":["Insufficient backup copies of the data stored by the server.","Weak encryption of the communication channel between the parties.","Faulty authentication: if A cannot be assured that the sender is really B, A cannot trust the authenticity of anything in the message.","Missing audit trails on the server that receives the requests."],"a":2,"why":"The lecture calls faulty authentication the central failure of these attacks."},{"q":"Which factor of human authentication is 'something you have'?","o":["A secret key stored on the user's computer.","Facial features or other biometric characteristics.","A driver's license, an identity card, or another identification document.","A password, a word, or a shared secret."],"a":2,"why":"The lecture lists an identity document as the 'something you have' factor."},{"q":"Which factor of human authentication is 'something you are'?","o":["A hardware token that the user carries with him.","A password that the user has memorized.","An identity card issued by an official authority.","Physical characteristics such as facial features or biometrics."],"a":3,"why":"Physical characteristics such as facial features are the 'something you are' factor."},{"q":"Which of the following is 'something the computer has' in computer authentication?","o":["A secret key that the computer knows and keeps.","Identifiable hardware characteristics of the machine.","A password stored in the application's database.","A hardware address or a component serial number."],"a":3,"why":"The slide names hardware address and component serial number as 'something the computer has'."},{"q":"What is a shared secret, and why does it help against a man-in-the-middle attack?","o":["It is information known only to the two communicating parties, and an attacker should not know it, so it can reveal the interception.","It is a key that the bank sends over a separate channel such as SMS.","It is a value derived from the user's biometric data.","It is a list of passwords from which one entry is used per attempt."],"a":0,"why":"A shared secret verifies identity because an interceptor is not supposed to know it."},{"q":"How does a one-time password (OTP) improve authentication?","o":["It is a password shared by two parties and reused for every session.","It is valid for only one authentication attempt, so even if an attacker obtains it, it cannot be reused.","It is a long password that the user changes every sixty days.","It is a password kept in the browser's password manager."],"a":1,"why":"The OTP is valid for one attempt only, so a captured password cannot be replayed."},{"q":"Out-of-band communication is used to:","o":["transfer information through a separate communication channel from the main one, such as sending a card PIN separately from the card or confirming a transaction by mobile phone.","hide information inside the same page as the login form.","encrypt information with the session key of the main channel.","write information to the audit log of the server for later review."],"a":0,"why":"Out-of-band means a second, separate channel that adds a way to verify identity."},{"q":"The lecture divides web content problems into two classes. Which statement is correct?","o":["False content is more dangerous because it always contains malicious code.","Malicious content aims only to damage the reputation of the site owner.","The two classes are equally dangerous because both aim to harm the viewer.","False or misleading content aims to mislead the viewer, while malicious web content is more dangerous because it seeks to harm the viewer."],"a":3,"why":"The lecture calls malicious web content the more dangerous class since it seeks to harm the viewer."},{"q":"A defaced web site is one where the attacker:","o":["copies the site's images and hosts a look-alike site on another domain.","floods the site with requests until it becomes unavailable.","replaces or modifies the content of a legitimate site, for example adding a hacked message, changing a political message, changing a link, or presenting a fake login box, so the integrity of the page is defeated.","registers a similar domain name and waits for typing mistakes."],"a":2,"why":"Defacement modifies the legitimate site's own content and attacks its integrity."},{"q":"A fake web site is:","o":["a legitimate site whose own content has been replaced on its server.","a copy of a legitimate site, using copies of its images, in which the attacker changes the values of links to direct users to locations of his choosing.","a program that installs hidden code while doing its advertised job.","a page element that is invisible and only one pixel in size."],"a":1,"why":"A fake site copies the real one and rewrites its links to attacker-chosen destinations."},{"q":"What is fake code?","o":["A script inserted into a page that runs in another user's browser.","A program that advertises one purpose but performs a different action; it may do its expected job while also installing hidden code, and the user may then be sold fake tools to remove the infection.","Code downloaded automatically during a visit without the user's request.","A program whose digital signature has expired."],"a":1,"why":"Fake code misrepresents its purpose and can hide extra code, even while working as advertised."},{"q":"Why is encryption often inappropriate for protecting public web content?","o":["Because encryption cannot detect a change in the content.","Because encryption slows the page down for public visitors.","Because distributing decryption keys to all users defeats its effectiveness, since public content must remain available to everyone.","Because browsers do not support encrypted HTML pages."],"a":2,"why":"Handing the key to every user cancels the protection that encryption would give."},{"q":"How does an integrity checksum help protect a web site?","o":["It proves that the page was written by a trusted organization.","It reduces a block of data to a small number of bits, and because changing the data usually changes the checksum, it can detect altered content.","It encrypts the page so that only authorized users can read it.","It hides the source code of the page from visitors."],"a":1,"why":"A checksum changes when the data change, so it detects modification."},{"q":"What is the role of a digital signature on web content?","o":["It is a log of every change made to the site's files.","It is an electronic seal that helps verify authenticity, so the recipient can check whether the object came from the organization believed to have signed it, and can inspect it before installing downloaded code.","It is a method for distributing decryption keys to public users.","It is a checksum that detects accidental transmission errors."],"a":1,"why":"A digital signature verifies authenticity and can be inspected before installation."},{"q":"A web bug is:","o":["a tiny image, often only one pixel by one pixel, also called a clear GIF or tracking bug, that the user normally does not see and that advertisers use with cookies to count visitors and visits.","a script that records the keystrokes typed on the page.","a pop-up window that the user cannot close.","a hidden frame that redirects the user to another site."],"a":0,"why":"The web bug is an invisible 1x1 image used for counting and tracking."},{"q":"Clickjacking is an attack in which:","o":["the user is redirected to the attacker's page when he clicks login.","the user is misled into clicking something different from what he believes he is clicking, so his action is used without his understanding of what is really selected.","the content of a legitimate site is replaced with a political message.","code is downloaded to the user's computer during a site visit."],"a":1,"why":"Clickjacking makes the real target of a click differ from what the user sees."},{"q":"A drive-by download occurs when:","o":["code is downloaded to the user's computer during a visit to a web site, and the user may not knowingly request or install it.","the user deliberately downloads a toolbar that turns out to be malicious.","the attacker substitutes a different program for the one the user chose.","the operating system installs an update without notifying the user."],"a":0,"why":"The download happens during the visit, without a knowing request from the user."},{"q":"Cross-site scripting (XSS) works because:","o":["the attacker replaces the site's content with a fake login box.","the attacker uses directory-traversal characters to reach files outside the web directory.","the attacker inserts SQL conditions into a form so the query returns extra rows.","a site accepts information from users and includes it in pages sent to other users, so the attacker's script runs in another user's browser, is treated as part of the legitimate site, and can reach data such as cookies."],"a":3,"why":"XSS hides script in user-supplied content that the site echoes to other users' browsers."},{"q":"How does SQL injection succeed?","o":["The attacker copies the database file through a directory-traversal path.","The attacker sends script code that runs in another user's browser.","A web application uses user input in a database query, and if that input is not properly checked the attacker can insert SQL statements or conditions, such as an always-true condition, changing the meaning of the query.","The attacker guesses the database administrator's password by brute force."],"a":2,"why":"Unchecked input lets the attacker change the query's meaning and return more data."},{"q":"In a dot-dot-slash attack, the attacker:","o":["sends a very long URL to overflow the server's buffer.","adds extra slashes to a URL so that the server crashes.","uses directory-traversal characters to move outside the directory the web server allows, in order to reach files that should not be available.","embeds special server instructions inside a web page."],"a":2,"why":"Directory traversal moves the request outside the permitted directory."},{"q":"What is the risk of server-side includes (SSI)?","o":["Some web servers process special instructions inside web pages, and if these instructions are not properly controlled an attacker may cause the server to perform unintended actions.","The server embeds an invisible image to count its visitors.","The server copies the user's script into pages sent to other users.","The server repeats the same navigation bar on every page."],"a":0,"why":"Uncontrolled server-side instructions let an attacker make the server do unintended things."},{"q":"According to the lecture, which attacks go from the user against the website, and which come from the web server side?","o":["All four attacks come from the web server against the user's browser.","All four attacks go from the user against the website.","Cross-site scripting and dot-dot-slash go from the user, while SQL injection and server-side include come from the server.","Cross-site scripting and SQL injection go from the user against the website, while dot-dot-slash and server-side include come from the web server side."],"a":3,"why":"The lecture groups XSS and SQL injection as user-to-website attacks and dot-dot-slash and SSI as server-side ones."},{"q":"Which statement about spam and its countermeasures is correct?","o":["Legal restrictions alone have eliminated most unwanted email.","Email source addresses can be forged, so a message's apparent sender cannot be trusted; measures include legal restrictions, screeners, volume limitations, and a small postage fee per message.","A small postage fee cannot discourage spam because sending email is already expensive.","Source addresses are authenticated by the email protocol, so filtering on them stops spam."],"a":1,"why":"The lecture warns that source addresses can be forged and lists legal, screening, volume, and postage measures."},{"q":"Phishing is:","o":["a program that advertises one purpose but performs another.","a fake email attack that tries to trick recipients into disclosing private data or taking an unsafe action, often by following a link to a false site that collects account names, numbers, or passwords.","a script that runs in another user's browser and reads cookies.","a flood of requests that makes a web site unavailable."],"a":1,"why":"Phishing is the fake email attack aimed at private data or an unsafe action, usually through a link."},{"q":"Which statement best reflects the lecture's advice on protecting against email attacks?","o":["Do not assume a message is genuine because it appears to come from a trusted organization; check links and their destinations, be careful with unexpected attachments, and remember that addresses and headers may be forged.","Cryptography removes the need to check links in email messages.","A message is reliable if the sender's address matches the organization's domain.","Attachments are safe when the message contains no spelling mistakes."],"a":0,"why":"The lecture warns that addresses and headers can be forged and that links and attachments must be checked."}],"essay":[{"q":"Explain the security issues that make web browsers a risky environment, and why they matter.","model":"A browser connects the user to outside networks, yet few users can monitor the data actually transmitted. The lecture lists several issues. Multiple connections: a browser may connect to several websites and servers, not only the address shown in the address bar. External content: loading one page may fetch images, audio and scripts from different locations. Malicious browser software: the browser itself may contain malicious code or become compromised. Unsafe add-ins: extensions and plug-ins can add malicious code or unauthorised functionality. Complex content rendering: pages contain commands controlling display, movement, layering and hidden content that attackers exploit. User-level privileges: the browser runs with the user's own access rights, exposing local files and resources. Invisible data transfers: the browser may send and receive information in the background without the user's awareness or approval."},{"q":"Describe the five browser attacks discussed in the lecture and explain how each one works.","model":"Man-in-the-browser: malicious code inside the browser, a Trojan horse that intercepts data passing through it, reads, copies and redistributes whatever the user enters, so the attacker reuses credentials for financial accounts; SSL does not help because data are vulnerable before being encrypted. Keystroke logger: hardware or software recording every keystroke, kept for later use or sent to the attacker; the hardware form needs physical access to a USB port, the software form is installed like any malicious code. Page-in-the-middle: the user is redirected to another page, for example on clicking 'login', and the attacker's page captures the credentials. Program download substitution: the attacker offers a desirable program such as a toolbar or photo organiser and installs malicious code instead of it or in addition to it. User-in-the-middle: a human is placed between two automated processes so that he unwittingly helps spammers register automatically for free email accounts, which is why CAPTCHAs try to tell humans from programs."},{"q":"Why do in-the-middle browser attacks succeed, and which authentication approaches does the lecture present as successful?","model":"The central failure is faulty authentication: if A cannot be assured that the sender of a message is really B, A cannot trust the authenticity of anything in the message. Human authentication uses three factors: something you know (passwords, words, shared secrets), something you have (driver's license, identity card), and something you are (facial features, biometrics). Computer authentication uses something the computer has (hardware address, component serial number), something the computer knows (stored passwords, secret keys), and something the computer is (identifiable hardware characteristics). Successful authentication then rests on four approaches: a shared secret known only to the two parties, which an interceptor should not know; a one-time password valid for one attempt only, so a captured password cannot be reused; out-of-band communication through a separate channel, such as a PIN sent apart from the card; and continuous authentication. Together these ensure the parties are genuine and stop impersonation and interception."},{"q":"Compare false or misleading web content with malicious web content, giving examples of each, and explain how web sites and users can be protected.","model":"False or misleading content usually results from unauthorised modification and aims to mislead the viewer. Its forms are defaced sites, where the attacker replaces or modifies a legitimate site's content, adds a hacked message, changes a political message, changes a link or presents a fake login box, defeating the page's integrity; fake sites, copies of a legitimate site whose link values are changed to send users elsewhere; and fake code, a program that advertises one purpose but does another, sometimes doing its job while installing hidden code and then selling fake removal tools. Malicious web content is more dangerous because it seeks to harm the viewer: web bugs, invisible one-pixel images used with cookies to count visitors; clickjacking, where the user clicks something other than what he believes; and drive-by downloads, code installed during a visit without a knowing request. Sites are easy to deface because their code is downloaded to clients, so the attacker obtains the full document and the client programs and can even read programmers' comments. Protection includes access controls that do not block legitimate public use, integrity checksums that detect altered content, and signed code that verifies source and integrity, although encryption is often inappropriate for public content because distributing keys to all users defeats it; users should be cautious about downloading code, least privilege should limit what code can do, and administrators should monitor content changes."},{"q":"Explain fake email, spam countermeasures, phishing, and how users can protect themselves against email attacks.","model":"Email messages may be false or misleading; some are easy to recognise while others look convincing, with clear images and correct language, but their links and buttons may lead to addresses that do not belong to the organisation named in the message. Attackers can send very large numbers of messages at very low cost, and even a small response rate yields many victims; spam includes fictitious or misleading messages. Countermeasures considered in the lecture are legal restrictions on unwanted email, source addresses, screeners that identify and quarantine or delete spam, volume limitations per sender or system, and a small postage fee per message to discourage bulk sending; the lecture notes that source addresses can be forged, so they are weak evidence of origin. Phishing is a fake email attack that tricks recipients into disclosing private data or taking an unsafe action; messages appear to come from banks, financial institutions or popular sites, ask the recipient to follow a link to a false site, and aim at account names, numbers, passwords or other authenticators. Protection: be careful with messages requesting private information, do not assume a message is genuine because it looks like it comes from a trusted organisation, check links and where they lead, be cautious with unexpected attachments and downloads, remember that addresses and headers may be forged, and use cryptography for confidentiality, integrity and authenticity."}],"title":"Browser, Web & Email Attacks"},{"lecture":8,"mcq":[{"q":"A database is best defined as:","o":["a single file that stores records in the order in which they were entered.","a collection of data and a set of rules that organize the data by specifying certain relationships among it.","a collection of unrelated files kept on one central server.","a program that controls the operating system's file permissions."],"a":1,"why":"The lecture defines a database as data plus rules that specify relationships among the data."},{"q":"Who defines the rules that organize a database and controls who may access which parts of it?","o":["The end user who writes the queries.","The database administrator.","The network administrator of the site.","The operating system's file manager."],"a":1,"why":"The slide assigns rule definition and access control to the database administrator."},{"q":"How does the user interact with the database?","o":["Through a set of flat files in the user's home directory.","Through the operating system's file listing utilities.","Through a database manager or database management system (DBMS), informally known as a front end.","Through the web server's configuration files."],"a":2,"why":"The user reaches the data through the DBMS, the front end of the database."},{"q":"In a database file, what is a record and what is a field?","o":["A record is the schema of the table, and a field is a subschema.","A record is one related group of data, and each record contains fields, which are the elementary data items themselves.","A record is one column of the table, and a field is one row.","A record is one index entry, and a field is the file's header."],"a":1,"why":"Records group related data; fields are the elementary items inside a record."},{"q":"What is the schema of a database?","o":["The set of values currently stored in the database.","The logical structure of the database.","The physical location of the database file on disk.","The list of users who may read the database."],"a":1,"why":"The slide defines the schema as the logical structure of the database."},{"q":"What is a subschema?","o":["The physical backup copy of the database.","The part of the database to which a particular user has access.","The set of all tables in the database.","The rules the administrator uses to organize the data."],"a":1,"why":"A subschema is the portion of the database a given user may use."},{"q":"Schemas and subschemas present to users only the elements they wish or need to see. Which example illustrates this?","o":["A subschema that hides the names of the tables from the administrator.","A subschema that contains every column of every table.","A subschema that lists employee names without revealing personal information such as home address.","A subschema that stores duplicate copies of each record."],"a":2,"why":"The lecture's example hides home addresses while still listing employee names."},{"q":"The name of each column of a database table is called:","o":["a subschema of the database.","a relation of the database.","a record of the database.","an attribute of the database."],"a":3,"why":"The slide defines a column name as an attribute."},{"q":"In the lecture's terminology, a relation is:","o":["the rule that keeps records unique.","a set of rows that satisfy one condition.","a link between two separate databases.","a set of columns, such as NAME-state formed from the NAME and STATE columns."],"a":3,"why":"A relation is a set of columns, and may be a triple, a 4-tuple, or an n-tuple."},{"q":"What is the result of executing a query?","o":["A subschema.","A commit flag.","A change log entry.","A new schema."],"a":0,"why":"The lecture states that the result of executing a query is a subschema."},{"q":"Which statement about SQL is correct according to the lecture?","o":["Many query languages are based on SQL, a structured query language originally developed by IBM.","SQL was developed by the database administrator of each site.","SQL is a hardware description language used to design disks.","SQL is a proprietary language that cannot be used in other products."],"a":0,"why":"The slide says SQL is a structured query language originally developed by IBM."},{"q":"What is the difference between a select query and a project query?","o":["Select chooses columns, while project chooses rows meeting a condition.","Select deletes records, while project inserts new records.","Select merges two subschemas, while project splits a table.","Select chooses rows meeting certain conditions, while project chooses columns by extracting values from certain fields of the selected records."],"a":3,"why":"The slide's summary: SELECT chooses rows, PROJECT chooses columns."},{"q":"The query SELECT (State='OH') AND (NAME='ADAMS') uses logical operators to:","o":["delete every record that meets either condition.","project the table onto the State and NAME columns only.","form a subschema by selecting the records that meet both conditions.","join two subschemas on the State column."],"a":2,"why":"The AND operator combines conditions in a select operation that chooses rows."},{"q":"When projecting, which statement is correct?","o":["We can project only one attribute at a time.","We extract the values of certain fields from the selected records, and we do not have to project onto the same attributes used for the selection.","We project rows, not columns, out of the table.","We must always project onto the attributes used in the selection condition."],"a":1,"why":"The slide notes that the projection attributes need not be the selection attributes."},{"q":"What does a join query do?","o":["It merges two databases into one physical file on disk.","It copies the schema of one table onto another table.","It deletes records that appear in both subschemas.","It merges two subschemas on a common element, producing a subschema whose records have the same value for that common element."],"a":3,"why":"A join merges subschemas on a common element, for example joining NAME-State with State-Airport to get NAME-Airport."},{"q":"Which advantage of databases means that a change to a data value affects all users of that value?","o":["Minimal redundancy.","Physical database integrity.","Data consistency.","Auditability."],"a":2,"why":"Data consistency is defined as one change affecting every user of the value."},{"q":"Which advantage means that individual users do not have to collect and maintain their own sets of data?","o":["Data consistency.","Controlled access.","Minimal redundancy.","Availability."],"a":2,"why":"Minimal redundancy removes the need for each user to keep a private copy of the data."},{"q":"Which advantage of databases means that only authorized users are allowed to view or modify data values?","o":["Data consistency.","Controlled access.","Minimal redundancy.","Reliability."],"a":1,"why":"Controlled access restricts viewing and modification to authorized users."},{"q":"How do security and performance relate in a database system, according to the lecture?","o":["Their objectives can conflict: measures taken to enforce security often increase the system's size or complexity and may limit queries that would otherwise seem innocuous.","Performance measures always weaken security in a fixed, predictable proportion.","Security measures always improve performance by reducing the amount of data stored.","Performance and security never interact because they concern different layers."],"a":0,"why":"The slide states that security interests can conflict with performance and add size or complexity."},{"q":"Physical database integrity means that:","o":["the structure of the database is preserved.","it is possible to track who accessed which element.","the data are immune from physical problems such as power failures, and someone can reconstruct the database if a catastrophe destroys it.","the data contained in each element are accurate."],"a":2,"why":"Physical integrity covers immunity from physical problems and reconstruction after destruction."},{"q":"Logical database integrity means that:","o":["each element holds an accurate value.","the data are protected against power failures.","the structure of the database is preserved.","users can access all the data they are authorized for."],"a":2,"why":"Logical integrity concerns the preservation of the database structure."},{"q":"In the discussion of reliability and integrity, element integrity is the concern that:","o":["the database can be rebuilt after a catastrophe.","the structure of the database is preserved.","the system can track who accessed which record.","the value of a specific data element is written or changed only by authorized users."],"a":3,"why":"Element integrity here means only authorized users may write or change an element's value."},{"q":"Auditability as a security requirement means that:","o":["the database structure is preserved over time.","it is possible to track who or what has accessed or modified the elements in the database.","every user is positively identified before access.","users can access all data for which they are authorized."],"a":1,"why":"Auditability is the ability to track who accessed or modified elements."},{"q":"Why must a DBMS positively identify every user?","o":["Only to decide the order in which queries are executed.","Only to bill the user for the number of queries run.","Only to compute the storage space each user needs.","Both for the audit trail and for permission to access certain data."],"a":3,"why":"The slide gives two reasons for user authentication: the audit trail and access permission."},{"q":"Availability as a security requirement means that:","o":["the structure of the database is preserved.","the database can be reconstructed from a backup copy.","each element contains an accurate value.","users can access the database in general and all the data for which they are authorized."],"a":3,"why":"Availability is the users' ability to reach the database and the data they are authorized for."},{"q":"How can the database as a whole be reconstructed at the point of a failure?","o":["By reverting to a backup copy and reprocessing all later transactions from the transaction log that the DBMS maintains.","By comparing duplicate fields inside each record.","By asking each user to re-enter the values he remembers.","By reading the field checks stored in each record."],"a":0,"why":"Backup plus reprocessing of later transactions from the log restores the database to the failure point."},{"q":"What are the three ways in which corrective action for element integrity can be taken?","o":["By field checks, through access control, and with a change log.","By encryption, by compression, and by replication.","By backup, by recovery, and by concurrency control.","By auditing, by authentication, and by availability."],"a":0,"why":"The lecture lists field checks, access control, and the change log as the three corrective actions."},{"q":"Field checks are activities that:","o":["compare two copies of the same record to find differences.","restrict a user to reading only certain records.","record every change made to the database.","test for appropriate values in a position, for example requiring a field to be numeric, an uppercase letter, or one of a set of acceptable characters."],"a":3,"why":"Field checks test that entered values fit the expected form and catch simple errors."},{"q":"A change log in a database:","o":["records only the changes that failed a field check.","stores the schema and subschema definitions.","lists every change made to the database, containing both the original and the modified values, so the administrator can undo changes made in error.","holds a copy of the database at the last backup."],"a":2,"why":"The change log keeps original and new values so erroneous changes can be undone."},{"q":"What is the pass-through problem?","o":["The DBMS may access a record but not report the data to the user, as in a select operation, so accessing a record or element without transferring its data to the user goes unrecorded as learning.","A record passes from one table to another during a join.","Data passes through the network without being encrypted.","A user passes a query to another user to execute on his behalf."],"a":0,"why":"Pass-through means records are read to answer a query without their contents being given to the user."},{"q":"At which levels does the database administrator specify who may access which data?","o":["Only at the level of tables and views.","At the view, relation, field, record, or even element level.","Only at the level of individual elements.","Only at the level of the whole database."],"a":1,"why":"The slide lists view, relation, field, record, and element levels."},{"q":"Why is a DBMS forced to do its own authentication?","o":["Because the DBMS stores all passwords in clear text.","Because the operating system refuses to store user passwords.","Because users connect to the database without a network.","Because the DBMS runs as an application program on top of the operating system, so there is no trusted path from the DBMS to the operating system."],"a":3,"why":"Without a trusted path to the operating system, the DBMS cannot rely on the OS for authentication."},{"q":"Which concern means that only correct values are written into the elements of a database?","o":["Element accuracy.","Auditability.","Physical database integrity.","Database integrity."],"a":0,"why":"Element accuracy is the concern that only correct values are written into the elements."},{"q":"What is the purpose of a two-phase update?","o":["To allow two users to modify the same record at the same time.","To protect the database if a system failure occurs during data modification, so that the file cannot be left with only some of the new data written.","To speed up queries by splitting each query into two halves.","To encrypt data before it is written to permanent storage."],"a":1,"why":"The two-phase update guards against a failure in the middle of a modification."},{"q":"What does the commit flag tell the DBMS?","o":["That the transaction has failed and must be undone.","That the database has no duplicate records.","That the transaction has passed the preparation stage and is ready for permanent updating, which decides what to do if a failure occurs: before the flag it can restart the transaction, after it, it repeats the second phase.","That the user has authorized the transaction."],"a":2,"why":"The commit flag marks the boundary between preparation and permanent update."},{"q":"Suppose the inventory is 107 boxes and 50 boxes are requested. Which sequence describes the two-phase update correctly?","o":["The DBMS calculates the new quantity 57 and stores it temporarily, writes the commit flag, then updates the actual inventory to 57.","The DBMS deletes the record, writes the commit flag, then reinserts it with the new value.","The DBMS updates the inventory to 57, then writes the commit flag, then recalculates the quantity.","The DBMS writes the commit flag first, then calculates the new quantity, then updates the inventory."],"a":0,"why":"The intent phase stores 57 temporarily, the commit flag is written, and only then is the inventory updated."},{"q":"Check bits, duplicate fields, and shadow fields are used by a DBMS to:","o":["detect internal inconsistencies in the data, ranging from a few check bits to duplicate or shadow copies of fields.","encrypt the data before it is stored on disk.","record which user read which record.","decide the order in which transactions are executed."],"a":0,"why":"They are redundancy and internal consistency measures for detecting inconsistencies."},{"q":"Two agents both find seat 11D open on a flight and both assign their passenger to it. What is the underlying difficulty?","o":["The time delay between reading a value from the database and writing a modification of that value.","The record for seat 11D was never given a key.","The two agents used different query languages.","The database has no audit trail of who read the record."],"a":0,"why":"Concurrency problems come from the gap between reading a value and writing its modification."},{"q":"How does the DBMS treat a complete query-update cycle?","o":["As two independent operations that any user may interleave.","As a change log entry that can be undone at any time.","As a background job scheduled by the operating system.","As a single atomic operation, so the read and update are performed as one unit and a second user's request waits until the first user's operation is completed."],"a":3,"why":"The cycle is atomic and the DBMS controls the order, making the second request wait."},{"q":"What is a read-write conflict, and how does the DBMS handle it?","o":["Two users write the same value at the same time, so the DBMS keeps the last write.","A write is applied twice, so the DBMS removes the duplicate record.","One user reads data while another is updating it, so the reader may receive partially updated data; the DBMS uses locking so reads are allowed only after the write completes.","A user reads a record that does not exist, so the DBMS creates it."],"a":2,"why":"The slide defines the read-write conflict and says locking prevents reading during a write."}],"essay":[{"q":"Explain the basic components and terms of a database: record, field, attribute, relation, schema, and subschema.","model":"A database is a collection of data plus a set of rules that organize the data by specifying relationships among it; the administrator defines these rules and controls who may access which parts, and the user works through the DBMS, the front end. The database file consists of records, each holding one related group of data, and each record contains fields, the elementary data items. Seen as a two-dimensional table, a record is a row and each field is an element of the table, and a database is a collection of such tables. The name of each column is an attribute, and a relation is a set of columns, such as NAME-state, which may be a triple, a 4-tuple or an n-tuple. The logical structure of the whole database is the schema, while a subschema is the part of the database a particular user may access, so users see only the elements they need, for example employee names without home addresses. The result of executing a query is a subschema."},{"q":"Explain select, project, and join queries, with an example of each.","model":"Users interact with the database manager through queries that retrieve, modify, add, or delete fields and records, and many query languages are based on SQL, originally developed by IBM. A select query forms a subschema by selecting the records that meet certain conditions; more complex criteria use logical operators such as AND and OR and comparisons such as less than, for example SELECT (State='OH') AND (NAME='ADAMS'), which retrieves all records having those values. A project query extracts the values of certain fields, that is columns, from the selected records, for example selecting records with State='OH' and projecting onto NAME and FIRST; we do not have to project onto the same attributes used in the selection. In short, select chooses rows while project chooses columns. A join query merges two subschemas on a common element, producing a subschema whose records share the same value for that element, for example joining NAME-State with State-AIRPORT on State to obtain NAME-AIRPORT."},{"q":"List and explain the security requirements of a database.","model":"The lecture gives seven requirements. Physical database integrity: the data are immune from physical problems such as power failures, and someone can reconstruct the database if a catastrophe destroys it. Logical database integrity: the structure of the database is preserved. Element integrity: the data in each element are accurate. Auditability: it is possible to track who or what accessed or modified the elements. Access control: a user may access only authorized data, and different users can be restricted to different modes of access such as read or write. User authentication: every user is positively identified, both for the audit trail and for permission to reach certain data. Availability: users can access the database in general and all the data they are authorized for. These requirements can conflict with performance, because enforcing security increases the system's size and complexity and may restrict queries that would otherwise seem innocuous."},{"q":"Distinguish database integrity, element integrity, and element accuracy, and explain how element integrity is maintained.","model":"Database integrity concerns the database as a whole being protected against damage; it is addressed by operating system integrity controls and by recovery procedures, since integrity of the whole database is the responsibility of the DBMS, the operating system, and the human system manager. One protection is to back up all files regularly and to maintain a log of transactions, so that after a failure the system reverts to the backup and reprocesses all later transactions from the log. Element integrity concerns the value of a specific data element being written or changed only by authorized users, which proper access controls protect against corruption by unauthorized users. Element accuracy concerns only correct values being written, which is checked by tests on element values and constraint conditions; no control can prevent an authorized user from entering an acceptable but incorrect value. Corrective action for element integrity is taken in three ways: field checks, which test for appropriate values such as a numeric field or an uppercase letter; access control, which centralizes who may update which elements; and a change log, which lists every change with its original and modified values so errors can be undone. Administrators may also audit all access, though the granularity needed at record, field, and element level is prohibitive for most applications."},{"q":"Explain the two-phase update and how a DBMS controls concurrency, using the lecture's examples.","model":"A serious problem for a database manager is a system failure in the middle of a data modification, when only some of the new data may have been written, leaving the file with incorrect data. The solution, proposed by Lampson and Sturgis and adopted by most DBMSs, is the two-phase update, which divides the update into an intent phase and a commit phase. In the intent phase the DBMS calculates the new values and stores them temporarily without changing the actual database, and this phase can safely be repeated if a failure occurs. In the commit phase the DBMS writes a commit flag, copies the temporary values into the database, and completes the update. Before the flag is written the permanent database is unchanged and the transaction can restart from the beginning; after it, a failure means the DBMS repeats the second phase to finish. For example, with 107 boxes in inventory and 50 requested, the DBMS stores 57 temporarily, writes the commit flag, then updates the inventory; if it crashes after the flag, it completes the update instead of starting again. For concurrency, the DBMS treats a complete query-update cycle as one atomic operation and controls the order of execution, so a second user's request waits. If two agents both find seat 11D open, the difficulty is the delay between reading a value and writing its modification; a read-write conflict occurs when one user reads data another is updating, and the DBMS uses locking so reads are allowed only after the write completes."}],"title":"Database Security"},{"lecture":9,"mcq":[{"q":"In database security, what does the term sensitive data refer to?","o":["Data that should not be made public","Data that is stored without encryption","Data that is collected automatically by sensors","Data that belongs to more than one organization"],"a":0,"why":"The lecture defines sensitive data simply as data that should not be made public."},{"q":"Which database situation is the easiest to handle with access controls?","o":["A database in which nothing is sensitive or everything is sensitive","A database in which only some elements are sensitive","A database whose sensitivity depends on the meaning of the data","A database that mixes sensitive and non-sensitive records"],"a":0,"why":"Both extremes can be covered by access controls on the database as a whole; the hard case is when only some elements are sensitive."},{"q":"In the student record example (name, financial aid, dorm, drug use, parking fines, race), which elements are described as probably the least sensitive?","o":["Financial aid and parking fines","Drug use and race","Name and dorm","Race and financial aid"],"a":2,"why":"The slides say name and dorm are probably the least sensitive, while financial aid, parking fines and drug use are the most."},{"q":"The longitude coordinate of a secret gold mine reveals little on its own, but together with the latitude it pinpoints the mine. Which factor makes this data sensitive?","o":["Inherently sensitive, since the value itself reveals too much","From a sensitive source that requires confidentiality","Sensitive in relation to previously disclosed information","Part of an attribute or record declared sensitive"],"a":2,"why":"This is the lecture's example of sensitivity that comes from combining data with information already disclosed."},{"q":"A company decides by policy that one of its data fields must be treated as confidential. Which factor makes that data sensitive?","o":["Inherently sensitive, since the value itself reveals too much","From a sensitive source that requires confidentiality","Sensitive in relation to previously disclosed information","Declared sensitive by the database administrator or owner"],"a":3,"why":"Declared sensitive means the database administrator or the owner of the data has declared it to be sensitive."},{"q":"Which type of disclosure is described as the most serious?","o":["Bounds, meaning a range that contains the sensitive value","A negative result about the sensitive value","Exact data, meaning the exact value of the sensitive item","The probable value of the sensitive item"],"a":2,"why":"The slides rank exact data first, then bounds, negative result, existence and probable value."},{"q":"What is a negative result disclosure?","o":["Learning that the sensitive item exists in the database","Learning a range that contains the sensitive value","Learning the probability that the sensitive item has a given value","Learning that a particular value is not the value of the sensitive item"],"a":3,"why":"Knowing that 0 is not someone's number of felony convictions already reveals that the person was convicted of a felony."},{"q":"A user is told only that a sensitive value y lies between L and H, and by repeating such queries narrows the range until y is known precisely. Which type of disclosure is this?","o":["Exact data","Bounds","Existence","Probable value"],"a":1,"why":"Bounds disclosure gives a range, and the lecture notes it can be narrowed like a binary search to any desired precision."},{"q":"A hospital gives no value from a patient's record but confirms that such a record exists. Which type of disclosure has occurred?","o":["Exact data","Bounds","Existence","Negative result"],"a":2,"why":"The existence of data is itself a sensitive piece of data, regardless of the actual value."},{"q":"In the Tory party example, Count(Residence = '1600 Pennsylvania Avenue') = 4 and Count(Residence = '1600 Pennsylvania Avenue' AND Tory = TRUE) = 1. What does this reveal?","o":["A 20 percent likelihood that the president is a registered Tory","A 50 percent likelihood that the president is a registered Tory","That the president is definitely not a registered Tory","A 25 percent likelihood that the president is a registered Tory"],"a":3,"why":"One of the four residents of that address is a Tory, so the inferred probability is 1 out of 4, which is 25 percent."},{"q":"What is a direct attack in the inference problem?","o":["The user seeks sensitive values with queries that return very few records","A user combines several neutral statistics to derive one record","A user pads two queries so that the database manager does not notice","A user correlates two databases through a field they share"],"a":0,"why":"A direct attack seeks the sensitive values themselves, for example listing NAME where Gender = M and DRUGS = 1."},{"q":"In the financial aid tables, combining the sum table with the count table shows that the two males in Holmes and West receive:","o":["$4000 and $5000 respectively","$5000 and $4000 respectively","$3000 and $2000 respectively","$0 and $5000 respectively"],"a":1,"why":"Each of those dorms has exactly one male student, so the dorm aid totals of 5000 and 4000 belong to those two students."},{"q":"An attacker knows the number of employees, the mean salary of the company, and the mean salary of all employees except the president. What can the attacker do?","o":["Only estimate the president's salary within a range","Compute the president's salary exactly","Learn the median salary of the company","Learn nothing, because the president's record was excluded"],"a":1,"why":"The lecture's mean attack shows that the president's salary follows directly from the two means and the number of employees."},{"q":"The median attack requires finding selections that have:","o":["Two lists of the same size that share no common element at all","A single record whose sensitive value happens to be exactly zero","A total count that is equal to the number of selections made","One point of intersection that is exactly in the middle of each list"],"a":3,"why":"When the only common name sits in the middle of both ordered lists, the median of each list reveals that person's value."},{"q":"How does a tracker attack get around query controls?","o":["It adds padded extra queries so the hidden value follows by subtraction","It requests a random sample of the whole database instead of a count","It repeats the same query until the average of the answers converges","It links two separate databases through a shared key field"],"a":0,"why":"A tracker uses the difference between two innocuous counts, since given n and n-1 the single element is easy to compute."},{"q":"A query for count((Gender=F) AND (RACE=C) AND (DORM=Holmes)) is blocked because the answer is 1. The attacker rewrites it as count(a) - count(a AND NOT (b AND c)), with count(a) = 6 and count(a AND NOT (b AND c)) = 5. What value does the attacker recover?","o":["1","5","6","11"],"a":0,"why":"The suppressed count is simply 6 - 5 = 1, and neither of the two queries is itself sensitive."},{"q":"What does aggregation mean in database security?","o":["Deriving a sensitive value from one narrow query","Disguising values by adding random error","Building sensitive results from less sensitive inputs","Rejecting every query that mentions a sensitive field"],"a":2,"why":"The gold mine example shows two harmless coordinates that together pinpoint a sensitive location."},{"q":"Why is aggregation nearly impossible for a database management system to control?","o":["Because users submit queries faster than the database can log them","Because the database cannot store metadata about its own tables","Because totals are always published together with the detailed rows","Because the data can be combined outside the system, even by colluding users"],"a":3,"why":"The lecture notes that aggregation can occur outside the system and across multiple colluding users, which no DBMS can track."},{"q":"What is metadata in the context of hidden data attributes?","o":["Properties of an object that are encrypted and unreadable","Properties that are deleted when the object is shared","Properties that the database administrator declares sensitive","Properties of an object that are not displayed with it but are not concealed"],"a":3,"why":"Metadata such as file tags is not shown with the picture or document, yet it is well structured and available to anyone."},{"q":"Adam Savage posted a photo of his car in front of his house, and the photo revealed the location of the house. Which practice caused the disclosure?","o":["File tagging","Random perturbation","Geotagging","Swapping"],"a":2,"why":"Geotagging tags each photo with the GPS coordinates where it was taken, so the coordinates travelled with the image."},{"q":"Which prevention approach is described as extremely costly and unable to address what a single user can do with multiple IDs?","o":["Suppressing the obviously sensitive information before release","Tracking what the user already knows","Disguising the data with random perturbation and rounding","Combining the rows and the columns of a published table"],"a":1,"why":"Tracking what each user knows may give the greatest safe disclosure, but it is very costly and ignores collusion and multiple IDs."},{"q":"What is the cost of disguising data with random perturbation and rounding?","o":["All sensitive fields must be rejected from every query","The database becomes read-only for ordinary users","Users receive slightly incorrect or possibly inconsistent results","The query history of every user must be published"],"a":2,"why":"Perturbation and rounding stop attacks that depend on exact values, at the price of inexact or inconsistent answers."},{"q":"Denning and Schlörer proposed which two places to apply controls against inference?","o":["Either to the encryption keys or to the network transport layer","Either to the user accounts or to the audit logs of the system","Either to the queries or to individual items within the database","Either to the database schema or to the backup copies"],"a":2,"why":"Their approach is to control the queries submitted or to control the data items themselves."},{"q":"Which statement correctly contrasts suppression with concealing?","o":["Suppression returns approximate answers, while concealing rejects the query","Suppression answers exactly, while concealing hides the existence of the database","Suppression identifies the user, while concealing hides the user's identity","Suppression withholds answers and every answer given is correct; concealing answers with lower precision"],"a":3,"why":"Suppression refuses to answer sensitive queries, while concealing answers with values close to but not exactly the true ones."},{"q":"In the dorm-by-gender count table, why does suppressing only the Male-Holmes cell fail to protect it?","o":["Because a count of 1 is not treated as a low-frequency element","Because 1 follows by subtracting Female-Holmes (2) from the total (3)","Because the total of the whole table is also equal to 1","Because suppression is only allowed for complete rows and columns"],"a":1,"why":"Limited response suppression is useless when the hidden cell can be recomputed from the totals that remain visible."},{"q":"How can exact financial aid figures be replaced by combined results?","o":["By suppressing every cell of the table except the row totals","By releasing ranges such as $0-1999, $2000-3999 and $4000 and above","By adding a small random error to each value that is released","By interchanging values between records of the same table"],"a":1,"why":"Combining attribute values into ranges makes it impossible to identify any single value."},{"q":"Under the rule of n items over k percent, data should be withheld when:","o":["n items are below k percent of the result that is reported","the result is computed on the whole database rather than a sample","the query mentions more than k attributes of the table","n items represent over k percent of the result reported"],"a":3,"why":"This rule blocks small sample sizes, because inference attacks work best when a few people make up a large share of a category."},{"q":"How does random data perturbation protect statistical results?","o":["Each value is replaced by the median value of its own column","Rows are exchanged between records that have similar values","A small random error, positive or negative, is added to each value","Values are rounded to the nearest multiple of ten before release"],"a":2,"why":"The epsilon terms are both positive and negative, which hides individual values while keeping statistics close to the truth."},{"q":"What does query analysis do?","o":["It keeps a query history per user and judges each query against earlier results","It encrypts every query before it reaches the database engine","It rejects every query that mentions more than one condition","It authenticates the user before each statistical query"],"a":0,"why":"Query analysis evaluates a query together with what the same user has already learned, instead of judging the query alone."},{"q":"What is data mining?","o":["Analyzing large datasets to discover previously unknown patterns and relationships","Copying data from many sources into a single central data warehouse","Encrypting large datasets before they are written to storage","Removing duplicate and inconsistent records from a database"],"a":0,"why":"Data mining uses automated tools and intelligent analysis to find hidden connections that ordinary queries do not show."},{"q":"Which description matches big data as presented in the lecture?","o":["Data that fits in one relational table with a fixed and simple schema","Massive data from different sources that may not be structured as traditional databases","Data produced only inside one organization's internal systems","Data that is small enough to be checked and analyzed by hand"],"a":1,"why":"Big data comes from different sources and is often unstructured, for example search engines, social media, sensors and video."},{"q":"Which set gives the main techniques of data mining?","o":["Association, sequences, classification, clustering and forecasting","Encryption, hashing, signing, auditing and backup","Suppression, concealing, rounding, swapping and perturbation","Sampling, indexing, partitioning, replication and sharding"],"a":0,"why":"These are the five techniques listed, supported by statistics, machine learning, mathematical models and pattern recognition."},{"q":"Which data mining technique identifies events that frequently occur together?","o":["Sequences","Association","Classification","Forecasting"],"a":1,"why":"Association looks for items or events that appear together often, while sequences look for one event following another."},{"q":"A retailer notices that customers who buy a printer usually buy ink a week later. Which data mining technique is being used?","o":["Association","Clustering","Classification","Sequences"],"a":3,"why":"Sequences identify events where one often follows another in time, unlike association which only pairs events occurring together."},{"q":"Which data mining technique assigns items to predefined categories?","o":["Clustering","Association","Sequences","Classification"],"a":3,"why":"Classification identifies patterns and assigns items to categories, while clustering groups items without predefined categories."},{"q":"Which data mining technique groups items that have similar characteristics?","o":["Classification","Clustering","Forecasting","Association"],"a":1,"why":"Clustering forms groups of similar items, whereas classification places items into already known categories."},{"q":"Which data mining technique uses past events to predict future events?","o":["Forecasting","Association","Clustering","Sequences"],"a":0,"why":"Forecasting is defined as using past events to predict future events."},{"q":"Why is data correctness a serious problem when several databases are combined?","o":["Because combining databases always doubles the cost of storage","Because each database must be encrypted with the very same key","Because errors spread across databases through common fields used as keys","Because common fields are never indexed in very large databases"],"a":2,"why":"Names or addresses used as matching keys carry errors from one database into the others, where they become hard to correct at the source."},{"q":"Income recorded in dollars in one database and in thousands of euros in another illustrates which requirement?","o":["Data from different databases must have compatible meanings and formats","Data must be encrypted before the two databases are combined","Data must be deleted from each database after the analysis","Data must come from a single organization before it is combined"],"a":0,"why":"Comparable data is required, otherwise the combined values have no reliable meaning."},{"q":"What does the lecture recommend when reliable common fields are missing between databases?","o":["Producing an approximate result and marking it as valid","Producing no result is sometimes better than producing an incorrect result","Combining the databases anyway and correcting errors later","Using names and addresses as matching keys regardless of accuracy"],"a":1,"why":"Missing or incomparable data may produce incorrect results, so withholding the result is the safer choice."}],"essay":[{"q":"Explain the inference problem in database security. Describe direct inference and inference by arithmetic (sum, count and mean), using the student financial aid example.","model":"Inference is deriving sensitive data from non-sensitive data, and the lecture calls it a subtle vulnerability in database security. In the student table NAME and DORM can be released while AID, FINES and DRUGS are sensitive, yet queries on the safe fields reveal them. A direct attack uses a narrow query such as listing NAME where Gender = M and DRUGS = 1, which exposes one student's value. Inference by arithmetic uses released statistics: the sum table shows that no female in Grey receives financial aid, a negative result, and the count table with the sum table shows that the two males in Holmes and West receive $5000 and $4000. With the number of employees and the two mean salaries, the president's salary is computed exactly."},{"q":"Explain the tracker attack and the median attack. Why do such attacks defeat simple query controls?","model":"A tracker attack defeats query controls by adding extra queries whose individual answers are harmless. When count((Gender=F) AND (RACE=C) AND (DORM=Holmes)) is blocked because the answer is 1, the attacker rewrites it as count(a) - count(a AND NOT (b AND c)); with count(a) = 6 and the second count 5, the suppressed value is 6 - 5 = 1, and neither 6 nor 5 is sensitive. The median attack uses the midpoint of an ordered list: the attacker finds two selections that share exactly one name, and that name is in the middle of both lists. With five males and three students whose drug value is 2, Majors is the only common name and sits in the middle, so the medians disclose his value."},{"q":"Compare suppression and concealing as query controls, and discuss the trade-off between security and precision.","model":"Denning and Schlörer proposed applying controls either to the queries or to individual items in the database, and query controls work mainly against direct attacks. Suppression withholds a sensitive value, so the query is rejected and every answer given is correct, but many responses must be withheld. Concealing answers with a value close to but not exactly the true one, so more results can be given at lower precision. The conservative philosophy rejects any query that mentions a sensitive field, which is safe but rejects many reasonable, non-disclosing queries. Precision aims to protect all sensitive data while revealing as much non-sensitive data as possible, and the ideal is perfect confidentiality with maximum precision: disclose all and only the non-sensitive data."},{"q":"Describe the techniques used to control statistical inference and aggregation, and state the weakness of each.","model":"Limited response suppression removes low-frequency cells such as counts of 1, but it fails when the cell can be recomputed: suppressing Male-Holmes is useless if 1 follows from Female-Holmes (2) and the total (3), so one more cell in the row and one in the column must also be suppressed. Combined results replace exact figures with ranges, such as $0-1999, $2000-3999 and $4000 and above, or with rounding. Random sampling computes results on a sample, and the same sample must be used for equivalent queries to block averaging. Blocking small sample sizes applies the rule of n items over k percent. Perturbation adds a small positive or negative error, and swapping interchanges values while counts stay correct. Aggregation stays nearly impossible to control because data can be combined outside the system."},{"q":"Define data mining and big data, list the main data mining techniques with an example of each, and explain why data correctness and comparability matter.","model":"Data mining searches and analyzes large datasets with automated tools to discover previously unknown patterns and relationships. Big data is the collection and analysis of massive amounts of data from different sources that may not be structured as traditional databases, such as search engines, social media, sensors, video, government databases, market analytics and search queries. The main techniques are association, events that occur together, sequences, events where one follows another, classification, assigning items to categories, clustering, grouping similar items, and forecasting, using the past to predict the future. Data mining needs accurate data: errors spread across databases through common fields used as matching keys, and data must be comparable, since income in dollars is not income in thousands of euros. Producing no result is sometimes better than an incorrect one."}],"title":"Database Disclosure, Data Mining & Big Data"},{"lecture":10,"mcq":[{"q":"How does the lecture define cloud computing?","o":["A local data center that is shared by several departments of one company","On-demand availability of storage and processing resources without the client managing them","A programming model for writing applications that run on many machines","A backup service that keeps a second copy of data on another disk"],"a":1,"why":"Cloud computing gives on-demand access to storage, processing and computing infrastructure without local management of the infrastructure."},{"q":"Which three service models are listed for cloud computing?","o":["Software as a Service, Platform as a Service and Infrastructure as a Service","Storage as a Service, Network as a Service and Security as a Service","Public as a Service, Private as a Service and Hybrid as a Service","Database as a Service, Desktop as a Service and Backup as a Service"],"a":0,"why":"The lecture names exactly SaaS, PaaS and IaaS as the three types of cloud services."},{"q":"In which service model does the customer have to secure applications and operating systems and manage virtual network traffic?","o":["Infrastructure as a Service (IaaS)","Software as a Service (SaaS)","Platform as a Service (PaaS)","All three models impose exactly the same duties"],"a":0,"why":"IaaS gives the customer the broadest security responsibilities, including data, accounts, applications, operating systems and virtual network traffic."},{"q":"Which statement matches the security responsibilities of a SaaS customer, with the examples given in the lecture?","o":["The customer patches the hypervisor and the physical host machines","The customer manages the operating system of each virtual machine","The customer protects its data and controls access, as with Office 365 and Salesforce","The customer has no security responsibility in this model at all"],"a":2,"why":"In SaaS the provider runs the service, so the customer is responsible for its data and for who may access it."},{"q":"Why is the elasticity of cloud computing important for enterprises?","o":["It guarantees that data is never lost during a hardware failure","It removes the need for any access control in the cloud","It makes every workload run on a private physical server","Resources are increased or decreased with demand, which saves significant cost"],"a":3,"why":"Elasticity lets an enterprise pay for what it needs at that moment instead of provisioning for peak load."},{"q":"Which deployment model is dedicated to a specific organization and restricts resources and services to it?","o":["Public cloud","Hybrid cloud","Community cloud","Private cloud"],"a":3,"why":"The private cloud is dedicated to one organization, which gives it greater control over the environment."},{"q":"What is a hybrid cloud?","o":["Private cloud infrastructure combined with one or more public cloud services","A public cloud that is shared by several unrelated organizations","A private cloud that is used by only one department of a company","A cloud that runs without any form of virtualization at all"],"a":0,"why":"The hybrid model lets an organization distribute workloads between private and public environments."},{"q":"How does the lecture define cloud security?","o":["A single encryption algorithm that every cloud provider must apply to its data","A legal contract that the provider signs with every one of its customers","Technologies, protocols, guidelines and practices that protect cloud infrastructure and data","A hardware appliance that the provider installs inside its data center"],"a":2,"why":"Cloud security covers technologies, protocols, guidelines and best practices for infrastructure, applications and stored data."},{"q":"Which of the following is listed as a responsibility of the Cloud Service Provider (CSP)?","o":["Protecting the data that each individual customer uploads to the cloud","Deciding which provider employees may read customer records","Configuring the user permissions inside the customer account","Protecting the cloud infrastructure and maintaining the underlying services"],"a":3,"why":"The provider protects the infrastructure and the services it manages, while the customer protects its own data and access settings."},{"q":"Which of the following is a responsibility of the cloud customer?","o":["Maintaining the physical servers inside the provider's data center","Patching the hypervisor that runs the provider's virtual machines","Protecting uploaded data, controlling access and configuring security settings","Guaranteeing the availability of the provider's own data center"],"a":2,"why":"The customer protects its data, manages user permissions and configures the appropriate security settings."},{"q":"In Platform as a Service, what must the customer protect in addition to data and user access?","o":["The physical network equipment of the cloud provider","The applications it develops or deploys on the platform","The virtualization layer maintained by the provider","The backup hardware and disks used by the provider"],"a":1,"why":"PaaS leaves the platform to the provider but the deployed applications remain the customer's responsibility."},{"q":"Which challenge describes several customers sharing the same cloud infrastructure, where a weakness in isolation can expose one customer's resources to another?","o":["Cloud data visibility","Compliance","Cloud data control","Multi-tenancy"],"a":3,"why":"Multi-tenancy means shared infrastructure, so isolation between customers is essential."},{"q":"What is the cloud data control challenge?","o":["The provider owns the infrastructure, so customers control configuration only partly","Customers cannot see which of their data is actually stored in the cloud","Customers must follow government and industry regulations in the cloud","Customers share the same physical servers with several other tenants"],"a":0,"why":"Because the infrastructure belongs to the provider, security depends partly on the provider's own management practices."},{"q":"Why does access to cloud data and applications create a security challenge?","o":["Because cloud data can be reached only from inside the provider's own building","Because cloud applications are not allowed to use passwords or tokens","Because the provider forbids any remote access to customer data","Because cloud data is reached over the Internet, beyond the old network boundary"],"a":3,"why":"The lecture notes that Internet access weakens the old perimeter and that privileged access by provider employees must be managed."},{"q":"What does governance focus on in cloud security?","o":["Encrypting every stored object with a key that the customer owns","Policies and procedures for prevention, detection, mitigation and monitoring","Proving to an auditor that the provider meets each regulation","Choosing between public, private and hybrid deployment models"],"a":1,"why":"Governance is the set of policies and procedures that direct prevention, detection, mitigation, monitoring and training."},{"q":"What is a cloud-native breach?","o":["A breach caused only by a natural disaster in the data center","A breach that starts from a stolen laptop in a coffee shop","A breach that requires physical access to the data center","A breach in which attackers exploit weaknesses in cloud deployments"],"a":3,"why":"The term describes attacks that abuse the weaknesses of the cloud deployment itself."},{"q":"Incorrect access permissions, insecure resource configurations and weak security settings are examples of:","o":["Internal threats","Contract violation","Service outage","Misconfiguration"],"a":3,"why":"Misconfiguration is defined as cloud resources or security settings that are configured incorrectly."},{"q":"Who is the source of an internal threat?","o":["Anonymous attackers who operate only from the public Internet","The competitors of the cloud provider in the same market","Users who have no account on the affected system at all","People with legitimate access, such as employees or contractors"],"a":3,"why":"Internal threats come from people with legitimate access, through malicious action or inappropriate use of that access."},{"q":"Which vulnerability occurs when an attacker obtains a user's cloud credentials?","o":["Buffer overflow","Cross-site scripting","Account hijacking","Service outage"],"a":2,"why":"Account hijacking is defined as an attacker obtaining a user's cloud credentials."},{"q":"Which vulnerability injects malicious scripts into vulnerable web pages?","o":["Cloud malware injection","Cross-site scripting (XSS)","Keylogging","Brute force"],"a":1,"why":"XSS attacks inject malicious scripts into vulnerable web pages that other users then load."},{"q":"Which attack inserts malicious code or a malicious service module into a cloud environment?","o":["Man-in-the-cloud attack","Side-channel attack","Cloud malware injection attack","Denial of service attack"],"a":2,"why":"The malware injection attack places malicious code or a malicious service module inside the cloud environment."},{"q":"Which attack exploits information that is unintentionally revealed through shared hardware resources?","o":["Side-channel attack","Insider attack","Cloud service abuse","Account hijacking"],"a":0,"why":"A side-channel attack reads information leaked by shared hardware, which is why shared infrastructure makes it relevant."},{"q":"How does a man-in-the-cloud attack work?","o":["It exploits the synchronization tokens that connect users to cloud services","It overwhelms the provider with a very large number of requests","It inserts a malicious service module into the cloud environment","It guesses user passwords by trying many combinations"],"a":0,"why":"The attack abuses the tokens that keep a user's devices synchronized with the cloud account."},{"q":"Which description matches an Advanced Persistent Threat (APT)?","o":["A single flooding request that crashes a public facing service","An attack that only defaces a public web page and nothing else","A prolonged, targeted attack that keeps unauthorized access over time","An accidental misconfiguration of a firewall or a routing rule"],"a":2,"why":"APTs are prolonged and targeted, and they aim to maintain access while collecting sensitive information."},{"q":"Why do Spectre and Meltdown matter for cloud environments?","o":["They are configuration errors inside the provider's web server","They are phishing emails that target cloud administrators","They are hardware vulnerabilities in processor mechanisms that tenants share","They are weaknesses inside the billing API of the provider"],"a":2,"why":"These vulnerabilities can expose information across application or security boundaries, which is serious when many tenants share the same hardware."},{"q":"Why does cloud security need machine learning?","o":["Cloud data is huge and attacks are complex, so old tools miss malicious activity","Machine learning removes the need for any access control in the cloud","Cloud log files are small and well structured","Encryption no longer works inside a cloud environment"],"a":0,"why":"ML can analyze large data continuously and find the patterns associated with attacks and suspicious behavior."},{"q":"What makes cloud log analysis difficult for traditional tools?","o":["The log files contain no useful information about the hosts at all","Logs become very large and unstructured, though they hold IP and host details","The log files are encrypted with a key that only the provider keeps","The log files are deleted automatically after about one hour"],"a":1,"why":"Cloud logs grow in size and are unstructured, which is why advanced analysis and ML are needed."},{"q":"Which application of ML prioritizes security alerts and assigns complex tasks?","o":["Automatic technical delegation","Big data processing","Event prediction","Event detection and blocking"],"a":0,"why":"The lecture lists automatic technical delegation as the application that prioritizes alerts and assigns complex tasks."},{"q":"Which application of ML identifies potential threats from previous behavior?","o":["Event prediction","Automatic technical delegation","Big data processing","Event detection and blocking"],"a":0,"why":"Event prediction uses earlier behavior to anticipate threats, while detection and blocking reacts to suspicious activity."},{"q":"What defines supervised learning?","o":["Training a model on data that carries no labels or targets at all","Training a model on labeled data, where each example has a known target label","Grouping unlabeled samples into clusters of similar items only","Reducing the number of features in a dataset before training"],"a":1,"why":"In supervised learning every training example carries a known label, such as normal or malicious traffic."},{"q":"How does K-Nearest Neighbor classify a new sample?","o":["It finds the K nearest labeled samples and assigns the majority class among them","It fits a hyperplane between the two classes","It computes the probability of each class using Bayes' theorem","It recomputes cluster centroids until they stop moving"],"a":0,"why":"KNN stores the labeled samples, measures distance to the new sample and takes the majority class of its K nearest neighbors."},{"q":"Which are the main components of an Artificial Neural Network?","o":["A centroid layer, a distance layer and a cluster layer","An input layer, one or more hidden layers and an output layer","A support layer, a hyperplane layer and a margin layer","A prior layer, a likelihood layer and a posterior layer"],"a":1,"why":"The input layer receives the features, hidden layers learn patterns and relationships, and the output layer produces the prediction."},{"q":"How does an ANN learn during training?","o":["It deletes the samples that it classifies incorrectly","It stores every training sample and compares distances at prediction time","It processes the inputs through interconnected neurons and adjusts its internal weights","It sorts the features by their variance"],"a":2,"why":"Learning in an ANN happens by adjusting internal weights so that the output matches the learned patterns."},{"q":"How does a Support Vector Machine separate classes?","o":["It computes the mean of each class and assigns the nearest mean","It builds a tree of yes or no questions about the features","It finds a decision boundary called a hyperplane, fixed by the support vectors","It counts how often each feature appears inside each class"],"a":2,"why":"SVM looks for a hyperplane that separates the classes, and the support vectors fix where that boundary lies."},{"q":"Which of the following is an application of SVM in cloud security?","o":["Scheduling virtual machines so that the cost is lower","Detecting DDoS attacks and identifying data leaks and breaches","Compressing log files before they are written to storage","Encrypting data while it is stored at rest in the cloud"],"a":1,"why":"The listed SVM applications include identifying malicious traffic, detecting intruders, identifying leaks and breaches, detecting DDoS and classifying incidents."},{"q":"Which assumption is specific to Naive Bayes?","o":["A linear decision boundary between the classes","A fixed number of clusters chosen in advance","Conditional independence between features given the class","Distance measured only to the nearest neighbor"],"a":2,"why":"Naive Bayes is a probabilistic classifier based on Bayes' theorem that assumes features are conditionally independent given the class."},{"q":"What characterizes unsupervised learning?","o":["Models train on labeled examples of normal and malicious traffic","Models train on unlabeled data to find patterns, similarities and clusters","Models must be given the correct answer for every training sample","Models only predict a numeric target value from the features"],"a":1,"why":"Unsupervised learning uses unlabeled data, finds similarities, forms groups and can reduce the dimensionality of complex datasets."},{"q":"What is the correct order of the K-Means procedure?","o":["Choose K, label the data, train a hyperplane, then classify the test set","Choose K, initialize centroids, assign points to the nearest, recompute, repeat until stable","Choose K, sort the points, take the middle one, and then repeat","Choose K, compute Bayes probabilities, then assign the most likely class"],"a":1,"why":"K-Means alternates between assigning points to the nearest centroid and recomputing the centroids until the clusters stabilize."},{"q":"Which pair of algorithms is listed under unsupervised learning?","o":["K-Nearest Neighbor and Support Vector Machine","Artificial Neural Network and Naive Bayes","Naive Bayes and K-Nearest Neighbor","K-Means Clustering and Singular Value Decomposition (SVD)"],"a":3,"why":"The lecture places K-Means and SVD under unsupervised learning, while KNN, ANN, SVM and Naive Bayes are supervised."},{"q":"What is the main conclusion of the paper about choosing an ML algorithm for cloud security?","o":["SVM is always the best choice for every cloud security problem","Unsupervised learning should never be used in the cloud at all","The choice depends only on the price charged by the cloud provider","It depends on the characteristics of the data and the nature of the problem"],"a":3,"why":"The paper concludes that different algorithms perform differently depending on the dataset and the security problem."}],"essay":[{"q":"Explain the three cloud service models and how security responsibilities are divided between the cloud service provider and the customer in each model.","model":"Cloud computing delivers three service models over the Internet: Software as a Service, Platform as a Service and Infrastructure as a Service. In all of them the provider protects the cloud infrastructure, maintains the underlying services, provides security mechanisms inside its services and secures the components it manages. The customer protects the data it uploads, controls who may access cloud resources, configures security settings and manages user permissions. In SaaS the customer only protects its own data and controls user access, as with Office 365 and Salesforce. In PaaS the customer also protects the applications it develops or deploys on the platform. In IaaS the customer carries the broadest duties: data, accounts, applications, operating systems and virtual network traffic."},{"q":"Discuss the main cloud security challenges, giving the example used in the lecture for each.","model":"Cloud security is harder because data is stored by a third party and reached over the Internet. Cloud data visibility is a problem because cloud services sit outside the corporate network, so traditional monitoring may not show what is stored and who reads it, for example employee records kept in the cloud. Multi-tenancy means customers share infrastructure, so a weakness in isolation can expose one customer to another. Cloud data control is limited because the provider owns the hardware, leaving customers little control over configuration. Access is harder because the old network boundary no longer protects data, and privileged provider employees add risk, for example a remote employee reaching a company database. Compliance means meeting regulations, and governance means policies for prevention, detection, mitigation, monitoring and training."},{"q":"Describe the main attack vectors on cloud computing and explain why shared infrastructure makes some of them more dangerous.","model":"The lecture separates vulnerabilities, weaknesses in cloud environments, from attack vectors, the methods used to exploit them. A cloud malware injection attack inserts malicious code or a malicious service module into the cloud. Cloud service abuse misuses cloud resources for malicious activity, and a denial of service attack overwhelms the infrastructure with excessive requests. A side-channel attack exploits information unintentionally revealed through shared hardware, and a man-in-the-cloud attack exploits synchronization tokens. An insider attack comes from someone with legitimate access, while account hijacking uses stolen passwords, phishing or compromised credentials. Advanced persistent threats are prolonged and targeted, keeping access over time. Spectre and Meltdown are hardware vulnerabilities in processor mechanisms, serious because tenants share physical hardware, so updates are essential."},{"q":"Why is machine learning needed in cloud security, what are its main applications there, and what is the difference between supervised and unsupervised learning? Give an algorithm example for each type.","model":"Cloud environments produce very large amounts of security data, attacks are increasingly complex, traditional mechanisms may not identify all malicious activity and security systems must analyze data continuously, so machine learning is needed. ML analyzes large datasets, finds patterns and relationships, supports predictive modeling and helps detect threats. Its main applications are big data processing, event prediction from previous behavior, event detection and blocking, and automatic technical delegation that prioritizes alerts and assigns complex tasks. Supervised learning trains on labeled data where each example has a known target label, such as normal or malicious traffic, with KNN, ANN, SVM and Naive Bayes as examples. Unsupervised learning trains on unlabeled data to find patterns, similarities and clusters, with K-Means and SVD as examples."},{"q":"Explain how K-Nearest Neighbor, Support Vector Machine and Naive Bayes detect malicious activity, and how K-Means differs from them. Why does the choice of algorithm matter?","model":"K-Nearest Neighbor stores labeled samples, measures the distance from a new record to them, takes the K nearest and assigns the majority class, so a record whose neighbors are mostly malicious is classified as malicious. The Support Vector Machine finds a separating hyperplane and uses support vectors to fix the boundary, then classifies traffic by its position; its applications include identifying malicious traffic, detecting intruders and DDoS attacks and finding data leaks. Naive Bayes is probabilistic, based on Bayes' theorem, and assumes conditional independence between features given the class. K-Means is unsupervised: it initializes K centroids, assigns points to the nearest, recomputes the centroids and repeats until stable, which groups similar traffic. Because the assumptions differ, the paper concludes the choice depends on the data and the problem."}],"title":"Cloud Security using Machine Learning"}]}</script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},
+    $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var BANK=JSON.parse(document.getElementById('bank').textContent);
+var K={set:'cse445x.settings',act:'cse445x.active',hist:'cse445x.history',last:'cse445x.last',ess:'cse445x.essay.'};
+var ARD='٠١٢٣٤٥٦٧٨٩', LETTERS=['A','B','C','D'];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]})}
+function pad(n){return (n<10?'0':'')+n}
+function fmtClock(ms){ms=Math.max(0,ms);var s=Math.round(ms/1000);return ar(pad(Math.floor(s/60))+':'+pad(s%60))}
+function fmtTime(ts){var d=new Date(ts),h=d.getHours(),ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(pad(d.getMinutes()))+' '+ap}
+function fmtDate(ts){var d=new Date(ts);return ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);return 1}catch(e){return null}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function lj(k,d){try{var s=localStorage.getItem(k);return s?JSON.parse(s):d}catch(e){return d}}
+function sj(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stripMarks(h){return String(h||'').replace(/<mark class="hit(?: cur)?">/g,'').replace(/<\/mark>/g,'')}
+function plainLen(h){return String(h||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim().length}
+
+var A=null, qi=0, timerId=null, armed=false, fsReq=false, res=null, filterWrong=false, hist=[];
+
+/* ---------- screens ---------- */
+function show(name){
+  ['start','exam','review','lock','result'].forEach(function(k){
+    var el=document.getElementById('scr-'+k); if(el) el.classList.toggle('on',k===name);
+  });
+  document.body.classList.toggle('exam',name==='exam');
+  document.body.classList.toggle('locked',name==='lock');
+  window.scrollTo(0,0);
+}
+
+/* ---------- fullscreen + guard ---------- */
+function enterFs(){
+  var el=document.documentElement, fn=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!fn){fsReq=false;return}
+  fsReq=true;
+  var p;
+  try{p=fn.call(el,{navigationUI:'hide'})}catch(e){try{p=fn.call(el)}catch(e2){fsReq=false;return}}
+  if(p&&p.then){p.then(function(){}).catch(function(){fsReq=false})}
+}
+function exitFs(){
+  try{
+    var d=document;
+    if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  }catch(e){}
+}
+var LOCKREASON={
+  hidden:'خرجت من صفحة الامتحان أو فتحت تطبيق تاني',
+  blur:'غيّرت النافذة أو خرجت من صفحة الامتحان',
+  fs:'خرجت من وضع الشاشة الكاملة (Esc)',
+  reload:'أعدت تحميل الصفحة أو قفلتها أثناء الامتحان'
+};
+function violation(kind){ if(!armed||!A||A.locked) return; lock(kind); }
+document.addEventListener('visibilitychange',function(){ if(document.hidden) violation('hidden'); });
+window.addEventListener('blur',function(){ violation('blur'); });
+document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement&&fsReq) violation('fs'); });
+document.addEventListener('webkitfullscreenchange',function(){ if(!document.webkitFullscreenElement&&fsReq) violation('fs'); });
+window.addEventListener('beforeunload',function(e){ if(A&&!A.locked){e.preventDefault();e.returnValue='';return ''} });
+
+/* ---------- attempt ---------- */
+function newAttempt(dur){
+  var mcqPool=[],esPool=[];
+  BANK.lectures.forEach(function(L){
+    (L.mcq||[]).forEach(function(q){mcqPool.push({q:q.q,o:q.o,a:q.a,why:q.why,lec:L.lecture})});
+    (L.essay||[]).forEach(function(e){esPool.push({q:e.q,model:e.model,lec:L.lecture})});
+  });
+  var mcq=shuffle(mcqPool).slice(0,30), ess=shuffle(esPool).slice(0,2), now=Date.now();
+  return {id:'a'+now,startedAt:now,dur:dur,endsAt:now+dur*60000,mcq:mcq,essay:ess,
+    ans:new Array(mcq.length).fill(null),
+    essayHtml:new Array(ess.length).fill(''),
+    essaySaved:new Array(ess.length).fill(null),locked:false};
+}
+function persistActive(){ if(A) sj(K.act,A) }
+
+function startExam(){
+  var dur=parseInt($('#dur').value,10); if(!dur||dur<1)dur=60; if(dur>180)dur=180;
+  $('#dur').value=dur; $('#factDur').textContent=ar(dur);
+  sj(K.set,{duration:dur});
+  A=newAttempt(dur); qi=0; armed=false; res=null; filterWrong=false;
+  persistActive();
+  renderQ(); show('exam'); startTimer(); enterFs();
+  setTimeout(function(){ if(A&&!A.locked) armed=true; },1700);
+}
+
+/* ---------- timer ---------- */
+function startTimer(){ stopTimer(); tick(); timerId=setInterval(tick,250) }
+function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null} }
+function tick(){
+  if(!A||A.locked) return;
+  var left=A.endsAt-Date.now(), t=$('#timer');
+  t.textContent=fmtClock(left); t.classList.toggle('low',left<=5*60000);
+  if(left<=0){ stopTimer(); doSubmit(true) }
+}
+
+/* ---------- lock ---------- */
+function lock(kind){
+  if(!A||A.locked) return;
+  var a=A, now=Date.now(), left=a.endsAt-now;
+  armed=false; a.locked=true; a.lockKind=kind; a.lockAt=now;
+  stopTimer();
+  var answered=a.ans.filter(function(x){return x!==null}).length,
+      essayDone=a.essayHtml.filter(function(h){return plainLen(h)>0}).length;
+  pushHist({id:a.id,at:a.startedAt,end:now,status:'locked',kind:kind,answered:answered,essayDone:essayDone,score:null});
+  lsDel(K.act);
+  renderLock(kind,left,answered,essayDone);
+  A=null;
+  show('lock'); exitFs();
+}
+function renderLock(kind,left,answered,essayDone){
+  $('#lockMeta').innerHTML=
+    '<div><span>السبب</span><b>'+LOCKREASON[kind]+'</b></div>'+
+    '<div><span>وقت الإغلاق</span><b>'+fmtTime(Date.now())+'</b></div>'+
+    '<div><span>الوقت المتبقي</span><b>'+fmtClock(left)+'</b></div>'+
+    '<div><span>الأسئلة المجابة</span><b>'+ar(answered)+' من '+ar(30)+'</b></div>'+
+    '<div><span>إجابات المقالي</span><b>'+ar(essayDone)+' من '+ar(2)+'</b></div>';
+}
+
+/* ---------- history ---------- */
+function pushHist(rec){
+  hist=lj(K.hist,[]); hist.unshift(rec); hist=hist.slice(0,12); sj(K.hist,hist);
+}
+
+/* ---------- question rendering ---------- */
+function totalQ(){ return A.mcq.length+A.essay.length }
+function answeredCount(){
+  return A.ans.filter(function(x){return x!==null}).length +
+         A.essayHtml.filter(function(h){return plainLen(h)>0}).length;
+}
+function updateCounters(){
+  if(!A) return;
+  $('#qcount').textContent='سؤال '+ar(qi+1)+' من '+ar(totalQ());
+  $('#answered').textContent=ar(answeredCount())+' إجابة';
+  $('#prog').style.width=(100*(qi+1)/totalQ())+'%';
+}
+function renderQ(){
+  updateCounters();
+  $('#btnPrev').disabled=(qi===0);
+  $('#btnNext').disabled=(qi===totalQ()-1);
+  $('#btnNext').textContent=(qi===totalQ()-1)?'آخر سؤال':'التالي';
+  var host=$('#qhost');
+  if(qi<A.mcq.length){ host.innerHTML=mcqCard(A.mcq[qi],qi); wireMcq() }
+  else { host.innerHTML=essayCard(A.essay[qi-A.mcq.length],qi-A.mcq.length); wireEssay(qi-A.mcq.length) }
+}
+function mcqCard(q,i){
+  var sel=A.ans[i];
+  return '<div class="qcard">'+
+    '<div class="qhead"><span class="qnum">سؤال '+ar(qi+1)+' من '+ar(totalQ())+'</span>'+
+    '<span class="tag">اختيار من متعدد</span><span class="pts">٥ درجات</span></div>'+
+    '<div class="qtext" dir="auto">'+esc(q.q)+'</div>'+
+    '<div class="opts">'+q.o.map(function(o,j){
+      return '<button type="button" class="opt'+(sel===j?' sel':'')+'" data-j="'+j+'">'+
+        '<span class="lbl">'+LETTERS[j]+'</span><span class="otxt" dir="auto">'+esc(o)+'</span></button>';
+    }).join('')+'</div></div>';
+}
+function wireMcq(){
+  $$('#qhost .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      A.ans[qi]=+b.dataset.j; persistActive();
+      $$('#qhost .opt').forEach(function(x){x.classList.toggle('sel',x===b)});
+      updateCounters();
+    });
+  });
+}
+function essayCard(e,ei){
+  return '<div class="qcard">'+
+    '<div class="qhead"><span class="qnum">سؤال '+ar(qi+1)+' من '+ar(totalQ())+'</span>'+
+    '<span class="tag essay">مقالي</span><span class="pts">٥ درجات</span></div>'+
+    '<div class="qtext" dir="auto">'+esc(e.q)+'</div>'+
+    '<div class="toolbar" id="tb">'+
+      '<button type="button" data-cmd="bold" title="عريض"><b>B</b></button>'+
+      '<button type="button" data-cmd="italic" title="مائل"><i>I</i></button>'+
+      '<button type="button" data-cmd="underline" title="تحته خط"><u>U</u></button>'+
+      '<span class="sep"></span>'+
+      '<button type="button" data-size="-1" title="تصغير الخط">A−</button>'+
+      '<button type="button" data-size="1" title="تكبير الخط">A+</button>'+
+      '<span class="sep"></span>'+
+      '<button type="button" class="save" id="saveEssay">حفظ</button>'+
+      '<span class="sp"></span>'+
+      '<input id="findBox" type="text" placeholder="ابحث داخل النص">'+
+      '<button type="button" class="wide" id="findPrev">السابق</button>'+
+      '<button type="button" class="wide" id="findNext">التالي</button>'+
+    '</div>'+
+    '<div class="editor" id="ed" contenteditable="true" dir="auto" data-ph="اكتب إجابتك هنا…" spellcheck="false"></div>'+
+    '<div class="savebar"><span class="findinfo" id="findInfo"></span><span class="st" id="saveStatus"></span></div>'+
+  '</div>';
+}
+function clearHits(ed){
+  Array.prototype.slice.call(ed.querySelectorAll('mark.hit')).forEach(function(m){
+    var t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m);
+  });
+  ed.normalize();
+}
+function applyHits(ed,term){
+  clearHits(ed);
+  var walker=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+  while((n=walker.nextNode())){ if(n.nodeValue&&n.nodeValue.trim()) nodes.push(n) }
+  var hits=[],t=term.toLowerCase();
+  nodes.forEach(function(node){
+    var text=node.nodeValue, low=text.toLowerCase(), idx=low.indexOf(t);
+    if(idx<0) return;
+    var frag=document.createDocumentFragment(), last=0;
+    while(idx>=0){
+      frag.appendChild(document.createTextNode(text.slice(last,idx)));
+      var m=document.createElement('mark'); m.className='hit';
+      m.textContent=text.slice(idx,idx+term.length);
+      frag.appendChild(m); hits.push(m);
+      last=idx+term.length; idx=low.indexOf(t,last);
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+  return hits;
+}
+
+function wireEssay(ei){
+  var ed=$('#ed'), tb=$('#tb'), fb=$('#findBox'), fi=$('#findInfo');
+  if(!A.essayHtml[ei]){
+    var savedHtml=ls(K.ess+A.id+'.'+ei+'.html');
+    if(savedHtml) A.essayHtml[ei]=savedHtml;
+  }
+  if(!A.essaySaved[ei]){
+    var savedAt=parseInt(ls(K.ess+A.id+'.'+ei+'.at'),10);
+    if(savedAt) A.essaySaved[ei]=savedAt;
+  }
+  ed.innerHTML=A.essayHtml[ei]||'';
+  updateSaveStatus(ei);
+  var hits=[],hi=0,fsz=3,savedRange=null;
+
+  document.addEventListener('selectionchange',function(){
+    if(!document.body.contains(ed)) return;
+    var s=window.getSelection();
+    if(s&&s.rangeCount&&s.anchorNode&&ed.contains(s.anchorNode)){ savedRange=s.getRangeAt(0).cloneRange() }
+  });
+  function restore(){ if(savedRange){ try{ var s=window.getSelection(); s.removeAllRanges(); s.addRange(savedRange) }catch(e){} } ed.focus() }
+  function persist(){ A.essayHtml[ei]=stripMarks(ed.innerHTML); persistActive(); updateCounters() }
+  function clearSearch(){ clearHits(ed); hits=[]; hi=0; fi.textContent=''; fb.dataset.term='' }
+
+  ed.addEventListener('input',persist);
+  ['mousedown','touchstart'].forEach(function(ev){
+    tb.addEventListener(ev,function(e){ if(e.target.closest('button')) e.preventDefault() });
+  });
+  Array.prototype.slice.call(tb.querySelectorAll('[data-cmd]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      restore();
+      try{document.execCommand('styleWithCSS',false,true);document.execCommand(b.dataset.cmd,false,null)}catch(e){}
+      ed.focus(); persist();
+    });
+  });
+  Array.prototype.slice.call(tb.querySelectorAll('[data-size]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      fsz=Math.min(7,Math.max(1,fsz+parseInt(b.dataset.size,10)));
+      restore();
+      try{document.execCommand('styleWithCSS',false,true);document.execCommand('fontSize',false,String(fsz))}catch(e){}
+      ed.focus(); persist();
+    });
+  });
+  function doFind(dir){
+    var term=fb.value.trim();
+    if(!term){ clearSearch(); return }
+    if(!hits.length||fb.dataset.term!==term){ clearHits(ed); hits=applyHits(ed,term); hi=0; fb.dataset.term=term }
+    if(!hits.length){ fi.textContent='مفيش نتيجة لـ«'+term+'»'; return }
+    hi=(hi+dir+hits.length)%hits.length;
+    hits.forEach(function(m,k){ m.classList.toggle('cur',k===hi) });
+    try{hits[hi].scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+    fi.textContent='نتيجة '+ar(hi+1)+' من '+ar(hits.length);
+  }
+  $('#findNext').addEventListener('click',function(){doFind(1)});
+  $('#findPrev').addEventListener('click',function(){doFind(-1)});
+  fb.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();doFind(1)} });
+  fb.addEventListener('input',function(){ clearHits(ed); hits=[]; fi.textContent='' });
+  $('#saveEssay').addEventListener('click',function(){
+    clearSearch();
+    A.essayHtml[ei]=ed.innerHTML; A.essaySaved[ei]=Date.now(); persistActive();
+    ls(K.ess+A.id+'.'+ei+'.html',A.essayHtml[ei]);
+    ls(K.ess+A.id+'.'+ei+'.at',String(A.essaySaved[ei]));
+    updateSaveStatus(ei); updateCounters();
+  });
+}
+function updateSaveStatus(ei){
+  var el=$('#saveStatus'); if(!el) return;
+  var at=A&&A.essaySaved[ei];
+  if(at){ el.className='st ok'; el.textContent='✓ تم الحفظ — '+fmtTime(at) }
+  else { el.className='st'; el.textContent='لسه متحفظش' }
+}
+
+/* ---------- review ---------- */
+function doneList(){
+  var out=[];
+  for(var i=0;i<totalQ();i++){
+    out.push(i<A.mcq.length ? A.ans[i]!==null : plainLen(A.essayHtml[i-A.mcq.length])>0);
+  }
+  return out;
+}
+function goReview(){
+  var done=doneList(), missing=done.filter(function(x){return !x}).length, total=done.length;
+  $('#revSum').innerHTML='جاوبت <b>'+ar(total-missing)+'</b> من <b>'+ar(total)+'</b> سؤال'+
+    (missing?' — فاضل <b style="color:#c0392b">'+ar(missing)+'</b> بدون إجابة':' — كل الأسئلة متجابة');
+  $('#revGrid').innerHTML=done.map(function(d,i){
+    return '<button type="button" data-i="'+i+'" class="'+(d?'done':'')+(i===qi?' cur':'')+'">'+ar(i+1)+'</button>';
+  }).join('');
+  $$('#revGrid button').forEach(function(b){
+    b.addEventListener('click',function(){ qi=parseInt(b.dataset.i,10); renderQ(); show('exam') });
+  });
+  show('review');
+}
+function askSubmit(){
+  var missing=doneList().filter(function(x){return !x}).length;
+  $('#mBody').innerHTML = missing
+    ? 'لسه فيه <b>'+ar(missing)+'</b> سؤال بدون إجابة. لو سلّمت خلاص مش هينفع ترجع للامتحان.'
+    : 'كل الأسئلة متجابة. التسليم نهائي ومش هينفع ترجع.';
+  $('#modal').classList.add('on');
+}
+function closeModal(){ $('#modal').classList.remove('on') }
+
+/* ---------- submit ---------- */
+function doSubmit(auto){
+  if(!A) return;
+  armed=false; stopTimer(); exitFs(); closeModal();
+  var a=A, now=Date.now();
+  var out={id:a.id,startedAt:a.startedAt,endedAt:now,auto:!!auto,dur:a.dur,
+    mcq:a.mcq.map(function(q,i){return {q:q.q,o:q.o,a:q.a,why:q.why,lec:q.lec,ans:a.ans[i]}}),
+    essay:a.essay.map(function(e,i){return {q:e.q,model:e.model,lec:e.lec,html:stripMarks(a.essayHtml[i]||'')}}),
+    grades:[null,null]};
+  out.correct=out.mcq.filter(function(x){return x.ans===x.a}).length;
+  out.mcqScore=out.correct*5;
+  sj(K.last,out);
+  pushHist({id:a.id,at:a.startedAt,end:now,status:'submitted',score:out.mcqScore,correct:out.correct,
+    answered:a.ans.filter(function(x){return x!==null}).length,auto:!!auto});
+  lsDel(K.act);
+  A=null; res=out; filterWrong=false;
+  renderResult(); show('result');
+}
+
+/* ---------- results ---------- */
+function renderResult(){
+  var o=res, max=o.mcq.length*5, wrong=0, blank=0;
+  o.mcq.forEach(function(x){ if(x.ans===null) blank++; else if(x.ans!==x.a) wrong++ });
+  $('#ringNum').textContent=ar(o.mcqScore);
+  $('#ring').style.setProperty('--p',(100*o.mcqScore/max)+'%');
+  $('#resTitle').textContent='نتيجة الاختيار من متعدد: '+ar(o.mcqScore)+' من '+ar(max);
+  $('#resSub').innerHTML='محاولة '+fmtDate(o.startedAt)+' — '+fmtTime(o.startedAt)+
+    (o.auto?' · <b style="color:#a9761b">تسلّمت تلقائيًا بانتهاء الوقت</b>':'')+
+    '<br>إجابات المقالي (٢ × ٥ = ١٠ درجات) تحت، تراجعها وتحدد درجتك بنفسك.';
+  $('#resChips').innerHTML='<span class="chip g">صح '+ar(o.correct)+'</span>'+
+    '<span class="chip r">غلط '+ar(wrong)+'</span>'+
+    '<span class="chip">بدون إجابة '+ar(blank)+'</span>'+
+    '<span class="chip">مقالي ٢</span>';
+  $('#btnToggleFilter').textContent='اعرض الأخطاء فقط';
+  renderEssays(); renderMcqResults();
+}
+function renderEssays(){
+  var o=res;
+  var html='<div class="card"><h2>الإجابات المقالية — راجعها بنفسك</h2>'+
+    '<p class="muted" style="font-size:12.5px;margin:0 0 14px">كل سؤال مقالي ٥ درجات. اقرأ إجابتك، افتح الإجابة النموذجية وقارن، وبعدها حدد درجتك.</p>';
+  o.essay.forEach(function(e,i){
+    var g=o.grades[i];
+    html+='<div class="revitem" style="margin-bottom:16px">'+
+      '<div class="revhead"><span class="n">'+ar(i+1)+'</span><span class="chip">مقالي · ٥ درجات</span>'+
+      '<span class="chip">محاضرة '+ar(e.lec)+'</span><span class="st" id="essSt'+i+'"></span></div>'+
+      '<div class="revq" dir="auto">'+esc(e.q)+'</div>'+
+      '<div class="muted" style="font-size:12px;font-weight:800;margin-bottom:6px">إجابتك</div>'+
+      '<div class="essaybox" dir="auto">'+(plainLen(e.html)?e.html:'<span class="muted">— مفيش إجابة —</span>')+'</div>'+
+      '<details class="model"><summary>الإجابة النموذجية</summary><div dir="auto">'+esc(e.model)+'</div></details>'+
+      '<div class="selfgrade"><span>درجتك:</span>'+
+        [0,1,2,3,4,5].map(function(v){return '<button type="button" data-e="'+i+'" data-v="'+v+'" class="'+(g===v?'on':'')+'">'+ar(v)+'</button>'}).join('')+
+        '<span id="gVal'+i+'" class="muted" style="margin-inline-start:6px">'+(g===null||g===undefined?'لم تُحدد':'من ٥')+'</span>'+
+      '</div></div>';
+  });
+  html+='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #dbe4ee;padding-top:12px;margin-top:4px">'+
+    '<b>المجموع الكلي بعد التصحيح الذاتي</b><b id="selfTotal" style="color:#0f5fa6"></b></div></div>';
+  $('#essayResults').innerHTML=html;
+  $$('#essayResults .selfgrade button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=parseInt(b.dataset.e,10), v=parseInt(b.dataset.v,10);
+      res.grades[i]=v; sj(K.last,res);
+      $$('#essayResults .selfgrade button[data-e="'+i+'"]').forEach(function(x){x.classList.toggle('on',x===b)});
+      $('#gVal'+i).textContent='من ٥';
+      updateSelfTotal();
+    });
+  });
+  updateSelfTotal();
+}
+function updateSelfTotal(){
+  if(!res) return;
+  var max=res.mcq.length*5+10, g=0, graded=0;
+  res.grades.forEach(function(v){ if(v!==null&&v!==undefined){ g+=v; graded++ } });
+  var el=$('#selfTotal'); if(!el) return;
+  el.textContent=ar(res.mcqScore+g)+' من '+ar(max)+(graded<2?' ('+ar(graded)+'/٢ مقالي محدد)':'');
+}
+function renderMcqResults(){
+  var list=res.mcq.map(function(x,i){return {x:x,i:i}});
+  if(filterWrong) list=list.filter(function(o){return o.x.ans!==o.x.a});
+  if(!list.length){ $('#mcqResults').innerHTML='<p class="muted">مفيش أخطاء — كل الاختيار من متعدد صح 🎉</p>'; return }
+  $('#mcqResults').innerHTML=list.map(function(o){
+    var x=o.x, i=o.i, ok=x.ans===x.a, blank=x.ans===null;
+    return '<div class="revitem '+(ok?'good':'bad')+'">'+
+      '<div class="revhead"><span class="n '+(ok?'g':'r')+'">'+ar(i+1)+'</span>'+
+      '<span class="chip">محاضرة '+ar(x.lec)+'</span>'+
+      '<span class="st '+(ok?'g':'r')+'">'+(ok?'صح +٥':(blank?'بدون إجابة ٠':'غلط ٠'))+'</span></div>'+
+      '<div class="revq" dir="auto">'+esc(x.q)+'</div>'+
+      '<div class="ansline">إجابتك: <b dir="auto" class="'+(ok?'g':'r')+'">'+(blank?'—':LETTERS[x.ans]+') '+esc(x.o[x.ans]))+'</b></div>'+
+      (ok?'':'<div class="ansline">الإجابة الصحيحة: <b dir="auto" class="g">'+LETTERS[x.a]+') '+esc(x.o[x.a])+'</b></div>')+
+      '<div class="why"><b>السبب:</b> <span dir="auto">'+esc(x.why||'—')+'</span></div>'+
+    '</div>';
+  }).join('');
+}
+
+/* ---------- start screen cards ---------- */
+function renderStartCards(){
+  var last=lj(K.last,null);
+  if(last){
+    $('#lastCard').hidden=false;
+    var max=last.mcq.length*5, g=0;
+    (last.grades||[]).forEach(function(v){ if(v) g+=v });
+    $('#lastBody').innerHTML='<div style="font-size:13.5px">'+
+      '<b>'+fmtDate(last.startedAt)+' — '+fmtTime(last.startedAt)+'</b><br>'+
+      'اختيار من متعدد: <b>'+ar(last.mcqScore)+' من '+ar(max)+'</b>'+
+      (g?' · المقالي: '+ar(g)+' من ١٠':'')+
+      '<br><span class="muted">المجموع: '+ar(last.mcqScore+g)+' من '+ar(max+10)+'</span></div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="btnShowLast">اعرض النتيجة</button></div>';
+    $('#btnShowLast').addEventListener('click',function(){ res=lj(K.last,null); if(res){filterWrong=false;renderResult();show('result')} });
+  } else { $('#lastCard').hidden=true }
+  var h=lj(K.hist,[]);
+  if(h.length){
+    $('#histCard').hidden=false;
+    $('#histBody').innerHTML=h.map(function(r){
+      var st=r.status==='submitted'
+        ? '<b style="color:#178a55">'+ar(r.score)+'</b> من ١٥٠'
+        : '<b style="color:#c0392b">اتقفل</b> — '+(LOCKREASON[r.kind]||'خروج');
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #e3eaf2">'+
+        '<span class="muted">'+fmtDate(r.at)+' — '+fmtTime(r.at)+'</span><span>'+st+'</span></div>';
+    }).join('');
+  } else { $('#histCard').hidden=true }
+}
+
+/* ---------- wiring ---------- */
+$('#btnStart').addEventListener('click',startExam);
+$('#dur').addEventListener('change',function(){
+  var d=parseInt(this.value,10)||60; if(d<1)d=1; if(d>180)d=180;
+  this.value=d; $('#factDur').textContent=ar(d);
+});
+$('#btnPrev').addEventListener('click',function(){ if(qi>0){qi--;renderQ()} });
+$('#btnNext').addEventListener('click',function(){ if(A&&qi<totalQ()-1){qi++;renderQ()} });
+$('#btnReview').addEventListener('click',goReview);
+$('#btnSubmit').addEventListener('click',askSubmit);
+$('#btnBackExam').addEventListener('click',function(){ show('exam') });
+$('#btnConfirmSubmit').addEventListener('click',askSubmit);
+$('#mCancel').addEventListener('click',closeModal);
+$('#mOk').addEventListener('click',function(){ doSubmit(false) });
+$('#btnNewFromLock').addEventListener('click',function(){ renderStartCards(); show('start') });
+$('#btnNewExam').addEventListener('click',function(){ renderStartCards(); show('start') });
+$('#btnToggleFilter').addEventListener('click',function(){
+  filterWrong=!filterWrong;
+  this.textContent=filterWrong?'اعرض الكل':'اعرض الأخطاء فقط';
+  renderMcqResults();
+});
+
+/* ---------- init ---------- */
+(function init(){
+  var st=lj(K.set,{duration:60});
+  var d=st.duration||60; $('#dur').value=d; $('#factDur').textContent=ar(d);
+  renderStartCards();
+  var act=lj(K.act,null);
+  if(act&&!act.locked){
+    var now=Date.now();
+    pushHist({id:act.id,at:act.startedAt,end:now,status:'locked',kind:'reload',
+      answered:(act.ans||[]).filter(function(x){return x!==null}).length,
+      essayDone:(act.essayHtml||[]).filter(function(h){return plainLen(h)>0}).length,score:null});
+    lsDel(K.act);
+    renderLock('reload',(act.endsAt||now)-now,
+      (act.ans||[]).filter(function(x){return x!==null}).length,
+      (act.essayHtml||[]).filter(function(h){return plainLen(h)>0}).length);
+    show('lock');
+  }
+})();
+})();
+</script>
+</body>
+</html>
